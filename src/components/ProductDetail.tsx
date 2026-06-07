@@ -56,7 +56,14 @@ export default function ProductDetail({
               <h1 className="font-display text-4xl sm:text-5xl text-burgundy mt-3 mb-5 leading-tight">
                 {product.name}
               </h1>
-              <p className="font-display text-2xl text-burgundy mb-6">{product.price}</p>
+              <div className="flex items-center gap-3 mb-6">
+                <p className="font-display text-2xl text-burgundy">{product.price}</p>
+                {!product.launch && (
+                  <span className="text-[10px] tracking-luxe uppercase font-medium bg-burgundy text-pearl rounded-full px-3 py-1.5 shadow-floating">
+                    🕐 Próximamente
+                  </span>
+                )}
+              </div>
               <p className="text-burgundy/70 leading-relaxed mb-8 max-w-lg">
                 {product.longDesc}
               </p>
@@ -75,32 +82,54 @@ export default function ProductDetail({
                 </ul>
               </div>
 
-              <div className="flex flex-col sm:flex-row gap-4">
-                <motion.a
-                  href={`https://wa.me/573000000000?text=${encodeURIComponent(
-                    `¡Hola! Quiero regalar el ${product.name} (${product.price}) 🎁`
-                  )}`}
-                  target="_blank"
-                  whileHover={{ scale: 1.04, y: -2 }}
-                  whileTap={{ scale: 0.97 }}
-                  transition={{ type: "spring", stiffness: 400, damping: 22 }}
-                  className="inline-flex items-center justify-center gap-2 text-sm font-medium bg-burgundy text-pearl rounded-full px-8 py-4 shadow-floating hover:bg-crimson transition-colors transition-elevate"
-                >
-                  💬 Regalar por WhatsApp
-                </motion.a>
-                <motion.a
-                  href="#"
-                  whileHover={{ scale: 1.04, y: -2 }}
-                  whileTap={{ scale: 0.97 }}
-                  transition={{ type: "spring", stiffness: 400, damping: 22 }}
-                  className="inline-flex items-center justify-center gap-2 text-sm font-medium bg-pearl border border-burgundy/20 text-burgundy rounded-full px-8 py-4 shadow-soft hover:shadow-floating hover:border-burgundy/40 transition-elevate"
-                >
-                  🎁 Agregar a mi caja
-                </motion.a>
-              </div>
-              <p className="text-xs text-burgundy/50 mt-4">
-                ✨ Cada compra activa tu acceso al ecosistema Qué Detalle: retos, sorteos y experiencias para vivir en pareja.
-              </p>
+              {product.launch ? (
+                <>
+                  <div className="flex flex-col sm:flex-row gap-4">
+                    <motion.a
+                      href={`https://wa.me/573000000000?text=${encodeURIComponent(
+                        `¡Hola! Quiero regalar el ${product.name} (${product.price}) 🎁`
+                      )}`}
+                      target="_blank"
+                      whileHover={{ scale: 1.04, y: -2 }}
+                      whileTap={{ scale: 0.97 }}
+                      transition={{ type: "spring", stiffness: 400, damping: 22 }}
+                      className="inline-flex items-center justify-center gap-2 text-sm font-medium bg-burgundy text-pearl rounded-full px-8 py-4 shadow-floating hover:bg-crimson transition-colors transition-elevate"
+                    >
+                      💬 Regalar por WhatsApp
+                    </motion.a>
+                    <motion.a
+                      href="#"
+                      whileHover={{ scale: 1.04, y: -2 }}
+                      whileTap={{ scale: 0.97 }}
+                      transition={{ type: "spring", stiffness: 400, damping: 22 }}
+                      className="inline-flex items-center justify-center gap-2 text-sm font-medium bg-pearl border border-burgundy/20 text-burgundy rounded-full px-8 py-4 shadow-soft hover:shadow-floating hover:border-burgundy/40 transition-elevate"
+                    >
+                      🎁 Agregar a mi caja
+                    </motion.a>
+                  </div>
+                  <p className="text-xs text-burgundy/50 mt-4">
+                    ✨ Cada compra activa tu acceso al ecosistema Qué Detalle: retos, sorteos y experiencias para vivir en pareja.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <motion.a
+                    href={`https://wa.me/573000000000?text=${encodeURIComponent(
+                      `¡Hola! Quiero que me avisen cuando esté disponible el ${product.name} 🕐`
+                    )}`}
+                    target="_blank"
+                    whileHover={{ scale: 1.04, y: -2 }}
+                    whileTap={{ scale: 0.97 }}
+                    transition={{ type: "spring", stiffness: 400, damping: 22 }}
+                    className="inline-flex items-center justify-center gap-2 text-sm font-medium bg-burgundy text-pearl rounded-full px-8 py-4 shadow-floating hover:bg-crimson transition-colors transition-elevate w-max"
+                  >
+                    🔔 Avísenme cuando esté disponible
+                  </motion.a>
+                  <p className="text-xs text-burgundy/50 mt-4">
+                    ✨ Esta pieza llegará pronto a la colección Qué Detalle — sé de los primeros en saberlo.
+                  </p>
+                </>
+              )}
             </Reveal>
           </div>
         </div>

@@ -9,6 +9,8 @@ export type Product = {
   includes: string[];
   accent: "blush" | "champagne";
   category: "Kits experienciales" | "Joyería" | "Alto valor";
+  /** true = disponible para comprar ya; false = "Próximamente" (genera expectativa sin comprometer inventario) */
+  launch: boolean;
 };
 
 export const products: Product[] = [
@@ -29,6 +31,7 @@ export const products: Product[] = [
     ],
     accent: "blush",
     category: "Kits experienciales",
+    launch: true,
   },
   {
     slug: "duo-coordenadas",
@@ -47,6 +50,7 @@ export const products: Product[] = [
     ],
     accent: "champagne",
     category: "Joyería",
+    launch: true,
   },
   {
     slug: "caja-origen",
@@ -65,6 +69,7 @@ export const products: Product[] = [
     ],
     accent: "blush",
     category: "Alto valor",
+    launch: true,
   },
   {
     slug: "ritual-de-la-carta",
@@ -83,6 +88,7 @@ export const products: Product[] = [
     ],
     accent: "champagne",
     category: "Kits experienciales",
+    launch: false,
   },
   {
     slug: "anillos-promesa-aurora",
@@ -101,6 +107,7 @@ export const products: Product[] = [
     ],
     accent: "blush",
     category: "Joyería",
+    launch: false,
   },
   {
     slug: "noche-de-aromas",
@@ -119,8 +126,14 @@ export const products: Product[] = [
     ],
     accent: "champagne",
     category: "Kits experienciales",
+    launch: false,
   },
 ];
+
+/** Productos disponibles para comprar ya — la línea de lanzamiento */
+export const launchProducts = products.filter((p) => p.launch);
+/** Productos en camino — generan expectativa sin comprometer inventario */
+export const comingSoonProducts = products.filter((p) => !p.launch);
 
 export function getProductBySlug(slug: string) {
   return products.find((p) => p.slug === slug);

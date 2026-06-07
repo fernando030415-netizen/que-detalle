@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import Reveal from "./Reveal";
-import { products } from "@/lib/products";
+import { launchProducts } from "@/lib/products";
 
-const items = products.slice(0, 3).map((p) => ({
+const items = launchProducts.map((p) => ({
   slug: p.slug,
   tag: p.tag,
   emoji: p.emoji,
@@ -23,7 +23,7 @@ export default function FeaturedKit() {
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between mb-16 gap-6">
             <div>
               <p className="text-[12px] tracking-luxe uppercase text-crimson font-medium mb-3">
-                ✦ Colecciones
+                ✦ Disponibles para regalar ahora
               </p>
               <h2 className="font-display text-4xl sm:text-5xl text-burgundy max-w-xl leading-tight">
                 Regalos que se sienten,{" "}
@@ -49,6 +49,9 @@ export default function FeaturedKit() {
                 className="group h-full flex flex-col bg-pearl rounded-3xl overflow-hidden shadow-soft hover:shadow-elevated transition-elevate"
               >
                 <div className={`relative aspect-[4/5] w-full ${it.accent} flex items-center justify-center overflow-hidden`}>
+                  <span className="absolute top-4 left-4 text-[10px] tracking-luxe uppercase font-medium bg-pearl/80 backdrop-blur-md text-crimson rounded-full px-3 py-1.5 shadow-floating border border-white/60">
+                    ✦ Disponible ahora
+                  </span>
                   <motion.span
                     className="text-7xl drop-shadow-sm"
                     animate={{ y: [0, -14, 0], rotate: [0, -6, 6, 0] }}

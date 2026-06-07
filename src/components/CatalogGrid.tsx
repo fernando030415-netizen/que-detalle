@@ -41,8 +41,17 @@ export default function CatalogGrid({ products }: { products: Product[] }) {
                         className="group h-full flex flex-col bg-pearl rounded-3xl overflow-hidden shadow-soft hover:shadow-elevated transition-elevate border border-white/60"
                       >
                         <div
-                          className={`relative aspect-[4/5] w-full ${accentClass[it.accent]} flex items-center justify-center overflow-hidden`}
+                          className={`relative aspect-[4/5] w-full ${accentClass[it.accent]} flex items-center justify-center overflow-hidden ${!it.launch ? "grayscale-[35%] opacity-80" : ""}`}
                         >
+                          <span
+                            className={`absolute top-4 left-4 text-[10px] tracking-luxe uppercase font-medium rounded-full px-3 py-1.5 shadow-floating border backdrop-blur-md ${
+                              it.launch
+                                ? "bg-pearl/80 text-crimson border-white/60"
+                                : "bg-burgundy/80 text-pearl border-pearl/20"
+                            }`}
+                          >
+                            {it.launch ? "✦ Disponible ahora" : "🕐 Próximamente"}
+                          </span>
                           <motion.span
                             className="text-7xl drop-shadow-sm"
                             animate={{ y: [0, -14, 0], rotate: [0, -6, 6, 0] }}
@@ -65,7 +74,7 @@ export default function CatalogGrid({ products }: { products: Product[] }) {
                           <div className="flex items-center justify-between pt-2">
                             <span className="font-display text-lg text-burgundy">{it.price}</span>
                             <motion.span whileHover={{ x: 4 }} className="text-sm font-medium text-crimson">
-                              Ver detalle →
+                              {it.launch ? "Ver detalle →" : "Notifícame →"}
                             </motion.span>
                           </div>
                         </div>
