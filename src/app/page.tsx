@@ -1,5 +1,6 @@
 import NavBar from "@/components/NavBar";
 import Hero from "@/components/Hero";
+import Marquee from "@/components/Marquee";
 import Occasions from "@/components/Occasions";
 import FeaturedKit from "@/components/FeaturedKit";
 import Ecosystem from "@/components/Ecosystem";
@@ -12,6 +13,7 @@ export default function Home() {
     <div className="flex flex-col flex-1">
       <NavBar />
       <Hero />
+      <Marquee />
       <Occasions />
       <FeaturedKit />
       <RaffleBanner />

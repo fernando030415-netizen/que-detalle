@@ -1,6 +1,8 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import Magnetic from "./Magnetic";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -15,10 +17,47 @@ const floaters = [
 ];
 
 export default function Hero() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const mx = useMotionValue(0.5);
+  const my = useMotionValue(0.5);
+  const sx = useSpring(mx, { stiffness: 60, damping: 20, mass: 0.6 });
+  const sy = useSpring(my, { stiffness: 60, damping: 20, mass: 0.6 });
+  const glowLeft = useTransform(sx, (v) => `${v * 100}%`);
+  const glowTop = useTransform(sy, (v) => `${v * 100}%`);
+
   return (
-    <section className="relative h-screen min-h-[640px] w-full overflow-hidden bg-gradient-to-br from-blush via-pearl to-champagne">
-      {/* Glow cálido de fondo */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_25%_25%,rgba(215,38,56,0.10),transparent_50%),radial-gradient(circle_at_80%_70%,rgba(212,175,55,0.14),transparent_55%)]" />
+    <section
+      ref={sectionRef}
+      onMouseMove={(e) => {
+        const rect = sectionRef.current?.getBoundingClientRect();
+        if (!rect) return;
+        mx.set((e.clientX - rect.left) / rect.width);
+        my.set((e.clientY - rect.top) / rect.height);
+      }}
+      className="relative h-screen min-h-[640px] w-full overflow-hidden bg-gradient-to-br from-blush via-pearl to-champagne"
+    >
+      {/* Glow cálido de fondo — "respira" lentamente */}
+      <motion.div
+        className="absolute inset-0 bg-[radial-gradient(circle_at_25%_25%,rgba(215,38,56,0.10),transparent_50%),radial-gradient(circle_at_80%_70%,rgba(212,175,55,0.14),transparent_55%)]"
+        animate={{
+          backgroundPosition: ["0% 0%, 0% 0%", "8% 6%, -6% -8%", "0% 0%, 0% 0%"],
+        }}
+        transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
+        style={{ backgroundSize: "140% 140%, 140% 140%" }}
+      />
+
+      {/* Resplandor que sigue al cursor — efecto "spotlight" sutil */}
+      <motion.div
+        className="absolute w-[36rem] h-[36rem] rounded-full pointer-events-none mix-blend-soft-light hidden sm:block"
+        style={{
+          left: glowLeft,
+          top: glowTop,
+          x: "-50%",
+          y: "-50%",
+          background:
+            "radial-gradient(circle, rgba(215,38,56,0.18) 0%, rgba(212,175,55,0.10) 45%, transparent 72%)",
+        }}
+      />
 
       {/* Elementos flotantes animados */}
       {floaters.map((f, i) => (
@@ -99,24 +138,28 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 1.1, ease }}
         >
-          <motion.a
-            href="#colecciones"
-            whileHover={{ scale: 1.045, y: -2 }}
-            whileTap={{ scale: 0.97 }}
-            transition={{ type: "spring", stiffness: 400, damping: 22 }}
-            className="font-body text-sm font-medium bg-crimson text-pearl rounded-full px-8 py-4 shadow-glow-crimson hover:bg-burgundy transition-colors transition-elevate"
-          >
-            🎁 Descubre tu kit perfecto
-          </motion.a>
-          <motion.a
-            href="#parejas"
-            whileHover={{ scale: 1.045, y: -2 }}
-            whileTap={{ scale: 0.97 }}
-            transition={{ type: "spring", stiffness: 400, damping: 22 }}
-            className="font-body text-sm font-medium text-burgundy bg-pearl/60 backdrop-blur-md border border-white/60 rounded-full px-8 py-4 shadow-floating hover:bg-pearl transition-colors transition-elevate"
-          >
-            Ver historias reales
-          </motion.a>
+          <Magnetic>
+            <motion.a
+              href="#colecciones"
+              whileHover={{ scale: 1.045, y: -2 }}
+              whileTap={{ scale: 0.97 }}
+              transition={{ type: "spring", stiffness: 400, damping: 22 }}
+              className="inline-block font-body text-sm font-medium bg-crimson text-pearl rounded-full px-8 py-4 shadow-glow-crimson hover:bg-burgundy transition-colors transition-elevate"
+            >
+              🎁 Descubre tu kit perfecto
+            </motion.a>
+          </Magnetic>
+          <Magnetic>
+            <motion.a
+              href="#parejas"
+              whileHover={{ scale: 1.045, y: -2 }}
+              whileTap={{ scale: 0.97 }}
+              transition={{ type: "spring", stiffness: 400, damping: 22 }}
+              className="inline-block font-body text-sm font-medium text-burgundy bg-pearl/60 backdrop-blur-md border border-white/60 rounded-full px-8 py-4 shadow-floating hover:bg-pearl transition-colors transition-elevate"
+            >
+              Ver historias reales
+            </motion.a>
+          </Magnetic>
         </motion.div>
       </div>
 

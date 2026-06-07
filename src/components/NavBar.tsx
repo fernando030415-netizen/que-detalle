@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import Magnetic from "./Magnetic";
 
 export default function NavBar() {
   const [scrolled, setScrolled] = useState(false);
@@ -39,14 +40,16 @@ export default function NavBar() {
         <a href="#parejas" className="hover:text-crimson transition-colors">Parejas reales</a>
         <a href="#ecosistema" className="hover:text-crimson transition-colors">El Kit + App</a>
       </nav>
-      <motion.a
-        href="#colecciones"
-        whileHover={{ scale: 1.04, y: -1 }}
-        whileTap={{ scale: 0.97 }}
-        className="text-[13px] font-medium tracking-wide bg-burgundy text-pearl rounded-full px-6 py-2.5 hover:bg-crimson transition-colors shadow-floating"
-      >
-        Regalar ahora
-      </motion.a>
+      <Magnetic strength={0.3}>
+        <motion.a
+          href="#colecciones"
+          whileHover={{ scale: 1.04, y: -1 }}
+          whileTap={{ scale: 0.97 }}
+          className="inline-block text-[13px] font-medium tracking-wide bg-burgundy text-pearl rounded-full px-6 py-2.5 hover:bg-crimson transition-colors shadow-floating"
+        >
+          Regalar ahora
+        </motion.a>
+      </Magnetic>
     </motion.header>
   );
 }

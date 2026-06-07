@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Reveal from "./Reveal";
+import AnimatedCounter from "./AnimatedCounter";
 
 export default function RaffleBanner() {
   return (
@@ -33,11 +34,15 @@ export default function RaffleBanner() {
           </div>
           <div className="flex items-center gap-6">
             <div className="text-center">
-              <p className="font-display text-3xl text-gold">847</p>
+              <p className="font-display text-3xl text-gold">
+                <AnimatedCounter value={847} />
+              </p>
               <p className="text-[10px] tracking-luxe uppercase text-pearl/60">parejas participando</p>
             </div>
             <div className="text-center">
-              <p className="font-display text-3xl text-gold">12</p>
+              <p className="font-display text-3xl text-gold">
+                <AnimatedCounter value={12} />
+              </p>
               <p className="text-[10px] tracking-luxe uppercase text-pearl/60">días restantes</p>
             </div>
             <motion.a

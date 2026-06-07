@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import Reveal from "./Reveal";
 import ProductVisual from "./ProductVisual";
+import TiltCard from "./TiltCard";
 import { launchProducts } from "@/lib/products";
 
 const items = launchProducts.map((p) => ({
@@ -45,6 +46,7 @@ export default function FeaturedKit() {
           {items.map((it, i) => (
             <Reveal key={it.name} delay={i * 0.12} className="h-full">
               <Link href={`/tienda/${it.slug}`} className="block h-full">
+              <TiltCard className="h-full">
               <motion.article
                 whileHover={{ y: -12 }}
                 transition={{ type: "spring", stiffness: 260, damping: 20 }}
@@ -77,6 +79,7 @@ export default function FeaturedKit() {
                   </div>
                 </div>
               </motion.article>
+              </TiltCard>
               </Link>
             </Reveal>
           ))}
