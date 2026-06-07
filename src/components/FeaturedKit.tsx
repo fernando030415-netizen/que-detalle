@@ -1,34 +1,19 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import Reveal from "./Reveal";
+import { products } from "@/lib/products";
 
-const items = [
-  {
-    tag: "Kit insignia",
-    emoji: "🎁",
-    name: "Kit Complicidad",
-    price: "$ 280.000 COP",
-    desc: "Joyería de pareja, ritual sensorial con velas y acceso a retos y sorteos del ecosistema Qué Detalle.",
-    accent: "bg-blush",
-  },
-  {
-    tag: "Joyería",
-    emoji: "💞",
-    name: "Dúo Coordenadas",
-    price: "$ 195.000 COP",
-    desc: "Pulseras grabadas con la fecha o el lugar que marcó su historia. Edición numerada.",
-    accent: "bg-champagne",
-  },
-  {
-    tag: "Alto valor",
-    emoji: "🌟",
-    name: "Caja Origen",
-    price: "$ 890.000 COP",
-    desc: "Curaduría de lujo: joyería, aromas de autor y una experiencia para vivir juntos.",
-    accent: "bg-blush",
-  },
-];
+const items = products.slice(0, 3).map((p) => ({
+  slug: p.slug,
+  tag: p.tag,
+  emoji: p.emoji,
+  name: p.name,
+  price: p.price,
+  desc: p.desc,
+  accent: p.accent === "blush" ? "bg-blush" : "bg-champagne",
+}));
 
 export default function FeaturedKit() {
   return (
@@ -45,18 +30,19 @@ export default function FeaturedKit() {
                 <span className="italic text-crimson">no solo se abren.</span>
               </h2>
             </div>
-            <a
-              href="#"
+            <Link
+              href="/tienda"
               className="text-sm font-medium text-burgundy border-b-2 border-gold pb-1 hover:text-crimson transition-colors w-max"
             >
               Ver todo el catálogo →
-            </a>
+            </Link>
           </div>
         </Reveal>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
           {items.map((it, i) => (
             <Reveal key={it.name} delay={i * 0.12} className="h-full">
+              <Link href={`/tienda/${it.slug}`} className="block h-full">
               <motion.article
                 whileHover={{ y: -12 }}
                 transition={{ type: "spring", stiffness: 260, damping: 20 }}
@@ -95,6 +81,7 @@ export default function FeaturedKit() {
                   </div>
                 </div>
               </motion.article>
+              </Link>
             </Reveal>
           ))}
         </div>
