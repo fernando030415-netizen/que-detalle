@@ -42,9 +42,10 @@ export default function RaffleBanner() {
             </div>
             <motion.a
               href="#colecciones"
-              whileHover={{ scale: 1.06 }}
+              whileHover={{ scale: 1.06, y: -2 }}
               whileTap={{ scale: 0.96 }}
-              className="text-sm font-medium bg-pearl text-crimson rounded-full px-6 py-3 hover:bg-blush transition-colors shadow-md"
+              transition={{ type: "spring", stiffness: 400, damping: 22 }}
+              className="text-sm font-medium bg-pearl text-crimson rounded-full px-6 py-3 shadow-floating hover:bg-blush transition-colors transition-elevate"
             >
               Participar
             </motion.a>

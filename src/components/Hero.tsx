@@ -35,7 +35,7 @@ export default function Hero() {
 
       <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-6">
         <motion.p
-          className="font-body text-[12px] sm:text-xs tracking-luxe uppercase text-crimson font-medium mb-6"
+          className="font-body text-[12px] sm:text-xs tracking-luxe uppercase text-crimson font-medium mb-6 bg-pearl/50 backdrop-blur-md border border-white/50 rounded-full px-5 py-2 shadow-floating"
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2, ease }}
@@ -43,7 +43,7 @@ export default function Hero() {
           ✦ Kits experienciales · Joyería · Momentos para recordar ✦
         </motion.p>
 
-        <h1 className="font-display text-burgundy text-5xl sm:text-7xl lg:text-[5.5rem] leading-[1.08] max-w-4xl">
+        <h1 className="font-display text-burgundy text-5xl sm:text-7xl lg:text-[5.75rem] leading-[1.08] tracking-tight max-w-4xl [text-shadow:0_2px_24px_rgba(139,30,63,0.10)]">
           <motion.span
             className="block"
             initial={{ opacity: 0, y: 28 }}
@@ -101,17 +101,19 @@ export default function Hero() {
         >
           <motion.a
             href="#colecciones"
-            whileHover={{ scale: 1.05, rotate: -1 }}
+            whileHover={{ scale: 1.045, y: -2 }}
             whileTap={{ scale: 0.97 }}
-            className="font-body text-sm font-medium bg-crimson text-pearl rounded-full px-8 py-4 shadow-lg shadow-crimson/20 hover:bg-burgundy transition-colors"
+            transition={{ type: "spring", stiffness: 400, damping: 22 }}
+            className="font-body text-sm font-medium bg-crimson text-pearl rounded-full px-8 py-4 shadow-glow-crimson hover:bg-burgundy transition-colors transition-elevate"
           >
             🎁 Descubre tu kit perfecto
           </motion.a>
           <motion.a
             href="#parejas"
-            whileHover={{ scale: 1.05, rotate: 1 }}
+            whileHover={{ scale: 1.045, y: -2 }}
             whileTap={{ scale: 0.97 }}
-            className="font-body text-sm font-medium text-burgundy border-2 border-burgundy/25 rounded-full px-8 py-4 hover:border-burgundy hover:bg-pearl/60 transition-colors"
+            transition={{ type: "spring", stiffness: 400, damping: 22 }}
+            className="font-body text-sm font-medium text-burgundy bg-pearl/60 backdrop-blur-md border border-white/60 rounded-full px-8 py-4 shadow-floating hover:bg-pearl transition-colors transition-elevate"
           >
             Ver historias reales
           </motion.a>

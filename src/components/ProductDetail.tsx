@@ -30,7 +30,7 @@ export default function ProductDetail({
 
           <div className="grid lg:grid-cols-2 gap-14 items-start">
             <Reveal>
-              <div className={`relative aspect-square w-full rounded-[2.5rem] ${accentClass[product.accent]} flex items-center justify-center overflow-hidden`}>
+              <div className={`relative aspect-square w-full rounded-[2.5rem] ${accentClass[product.accent]} flex items-center justify-center overflow-hidden shadow-elevated`}>
                 <motion.span
                   className="text-[8rem] sm:text-[10rem] drop-shadow-sm"
                   animate={{ y: [0, -16, 0], rotate: [0, -5, 5, 0] }}
@@ -61,7 +61,7 @@ export default function ProductDetail({
                 {product.longDesc}
               </p>
 
-              <div className="bg-champagne/40 rounded-2xl p-6 mb-8">
+              <div className="bg-champagne/40 rounded-2xl p-6 mb-8 shadow-soft border border-white/50">
                 <p className="text-[11px] tracking-luxe uppercase text-burgundy/50 mb-4">
                   Qué incluye
                 </p>
@@ -81,17 +81,19 @@ export default function ProductDetail({
                     `¡Hola! Quiero regalar el ${product.name} (${product.price}) 🎁`
                   )}`}
                   target="_blank"
-                  whileHover={{ scale: 1.04 }}
+                  whileHover={{ scale: 1.04, y: -2 }}
                   whileTap={{ scale: 0.97 }}
-                  className="inline-flex items-center justify-center gap-2 text-sm font-medium bg-burgundy text-pearl rounded-full px-8 py-4 hover:bg-crimson transition-colors"
+                  transition={{ type: "spring", stiffness: 400, damping: 22 }}
+                  className="inline-flex items-center justify-center gap-2 text-sm font-medium bg-burgundy text-pearl rounded-full px-8 py-4 shadow-floating hover:bg-crimson transition-colors transition-elevate"
                 >
                   💬 Regalar por WhatsApp
                 </motion.a>
                 <motion.a
                   href="#"
-                  whileHover={{ scale: 1.04 }}
+                  whileHover={{ scale: 1.04, y: -2 }}
                   whileTap={{ scale: 0.97 }}
-                  className="inline-flex items-center justify-center gap-2 text-sm font-medium border-2 border-burgundy text-burgundy rounded-full px-8 py-4 hover:bg-burgundy hover:text-pearl transition-colors"
+                  transition={{ type: "spring", stiffness: 400, damping: 22 }}
+                  className="inline-flex items-center justify-center gap-2 text-sm font-medium bg-pearl border border-burgundy/20 text-burgundy rounded-full px-8 py-4 shadow-soft hover:shadow-floating hover:border-burgundy/40 transition-elevate"
                 >
                   🎁 Agregar a mi caja
                 </motion.a>
@@ -119,7 +121,8 @@ export default function ProductDetail({
                   <Link href={`/tienda/${p.slug}`} className="block h-full">
                     <motion.article
                       whileHover={{ y: -8 }}
-                      className="h-full flex flex-col bg-pearl rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border border-line"
+                      transition={{ type: "spring", stiffness: 280, damping: 22 }}
+                      className="h-full flex flex-col bg-pearl rounded-3xl overflow-hidden shadow-soft hover:shadow-elevated transition-elevate border border-white/60"
                     >
                       <div className={`aspect-[4/5] w-full ${p.accent === "blush" ? "bg-blush" : "bg-champagne"} flex items-center justify-center`}>
                         <span className="text-6xl">{p.emoji}</span>

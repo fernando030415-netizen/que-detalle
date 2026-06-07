@@ -46,7 +46,7 @@ export default function FeaturedKit() {
               <motion.article
                 whileHover={{ y: -12 }}
                 transition={{ type: "spring", stiffness: 260, damping: 20 }}
-                className="group h-full flex flex-col bg-pearl rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl hover:shadow-burgundy/15 transition-shadow"
+                className="group h-full flex flex-col bg-pearl rounded-3xl overflow-hidden shadow-soft hover:shadow-elevated transition-elevate"
               >
                 <div className={`relative aspect-[4/5] w-full ${it.accent} flex items-center justify-center overflow-hidden`}>
                   <motion.span

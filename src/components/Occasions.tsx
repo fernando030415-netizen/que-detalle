@@ -31,7 +31,7 @@ export default function Occasions() {
                 href="#colecciones"
                 whileHover={{ y: -10, rotate: i % 2 === 0 ? -2 : 2 }}
                 transition={{ type: "spring", stiffness: 300, damping: 18 }}
-                className={`group ${o.bg} rounded-3xl p-8 h-full min-h-[230px] flex flex-col justify-between shadow-sm hover:shadow-xl hover:shadow-burgundy/10 transition-shadow`}
+                className={`group ${o.bg} rounded-3xl p-8 h-full min-h-[230px] flex flex-col justify-between shadow-soft hover:shadow-elevated transition-elevate`}
               >
                 <motion.span
                   className="text-4xl"

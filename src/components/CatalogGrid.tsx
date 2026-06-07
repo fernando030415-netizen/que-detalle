@@ -38,7 +38,7 @@ export default function CatalogGrid({ products }: { products: Product[] }) {
                       <motion.article
                         whileHover={{ y: -10 }}
                         transition={{ type: "spring", stiffness: 260, damping: 20 }}
-                        className="group h-full flex flex-col bg-pearl rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl hover:shadow-burgundy/15 transition-shadow border border-line"
+                        className="group h-full flex flex-col bg-pearl rounded-3xl overflow-hidden shadow-soft hover:shadow-elevated transition-elevate border border-white/60"
                       >
                         <div
                           className={`relative aspect-[4/5] w-full ${accentClass[it.accent]} flex items-center justify-center overflow-hidden`}

@@ -56,7 +56,7 @@ export default function RealCouples() {
               <motion.div
                 whileHover={{ y: -8, scale: 1.02 }}
                 transition={{ type: "spring", stiffness: 260, damping: 20 }}
-                className="h-full flex flex-col gap-5 bg-pearl/[0.06] border border-pearl/15 rounded-3xl p-7 backdrop-blur-sm"
+                className="h-full flex flex-col gap-5 bg-pearl/[0.06] border border-pearl/15 rounded-3xl p-7 backdrop-blur-sm shadow-[0_20px_60px_-15px_rgba(0,0,0,0.35)] hover:shadow-[0_30px_80px_-15px_rgba(0,0,0,0.45)] transition-elevate"
               >
                 <div className="flex items-center gap-3">
                   <motion.span
@@ -89,9 +89,10 @@ export default function RealCouples() {
             </p>
             <motion.a
               href="#colecciones"
-              whileHover={{ scale: 1.05 }}
+              whileHover={{ scale: 1.05, y: -2 }}
               whileTap={{ scale: 0.97 }}
-              className="shrink-0 bg-gold text-burgundy text-sm font-medium rounded-full px-8 py-4 hover:bg-blush transition-colors"
+              transition={{ type: "spring", stiffness: 400, damping: 22 }}
+              className="shrink-0 bg-gold text-burgundy text-sm font-medium rounded-full px-8 py-4 shadow-glow-gold hover:bg-blush transition-colors transition-elevate"
             >
               Empieza tu experiencia
             </motion.a>

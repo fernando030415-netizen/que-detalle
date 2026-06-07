@@ -32,8 +32,9 @@ export default function Ecosystem() {
             {pillars.map((p, i) => (
               <Reveal key={p.title} delay={i * 0.08}>
                 <motion.div
-                  whileHover={{ x: 6 }}
-                  className="flex items-start gap-3 bg-champagne/50 rounded-2xl p-4"
+                  whileHover={{ x: 6, y: -2 }}
+                  transition={{ type: "spring", stiffness: 320, damping: 22 }}
+                  className="flex items-start gap-3 bg-champagne/50 rounded-2xl p-4 shadow-soft hover:shadow-floating transition-elevate border border-white/40"
                 >
                   <span className="text-2xl">{p.emoji}</span>
                   <div>
@@ -47,9 +48,10 @@ export default function Ecosystem() {
 
           <motion.a
             href="#"
-            whileHover={{ scale: 1.04 }}
+            whileHover={{ scale: 1.04, y: -2 }}
             whileTap={{ scale: 0.97 }}
-            className="inline-block text-sm font-medium bg-burgundy text-pearl rounded-full px-8 py-4 hover:bg-crimson transition-colors"
+            transition={{ type: "spring", stiffness: 400, damping: 22 }}
+            className="inline-block text-sm font-medium bg-burgundy text-pearl rounded-full px-8 py-4 shadow-floating hover:bg-crimson transition-colors transition-elevate"
           >
             📲 Mira la app en acción
           </motion.a>
@@ -66,7 +68,7 @@ export default function Ecosystem() {
             <motion.div
               animate={{ y: [0, -14, 0] }}
               transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-              className="relative w-64 sm:w-72 rounded-[2.5rem] border-[10px] border-burgundy bg-pearl shadow-2xl shadow-burgundy/20 overflow-hidden"
+              className="relative w-64 sm:w-72 rounded-[2.5rem] border-[10px] border-burgundy bg-pearl shadow-elevated overflow-hidden"
             >
               <div className="bg-gradient-to-b from-blush to-champagne px-5 pt-7 pb-6">
                 <p className="text-[10px] tracking-luxe uppercase text-burgundy/50 mb-1">Nuestro espacio</p>
@@ -78,7 +80,7 @@ export default function Ecosystem() {
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ delay: 0.3, duration: 0.6 }}
-                  className="mt-5 bg-pearl rounded-2xl p-4 shadow-sm"
+                  className="mt-5 bg-pearl rounded-2xl p-4 shadow-floating"
                 >
                   <p className="text-[10px] tracking-luxe uppercase text-crimson font-medium mb-1">Reto de la semana</p>
                   <p className="text-sm text-burgundy leading-snug">
@@ -100,7 +102,7 @@ export default function Ecosystem() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: 0.6, duration: 0.6 }}
-                  className="mt-3 flex items-center gap-2 bg-pearl rounded-2xl p-3 shadow-sm"
+                  className="mt-3 flex items-center gap-2 bg-pearl rounded-2xl p-3 shadow-floating"
                 >
                   <span className="text-xl">🎰</span>
                   <p className="text-xs text-burgundy">Sorteo activo: <span className="font-medium">Cena para dos</span></p>
@@ -113,14 +115,14 @@ export default function Ecosystem() {
 
             {/* Chips flotantes */}
             <motion.span
-              className="absolute -left-4 top-10 bg-gold text-burgundy text-xs font-medium rounded-full px-4 py-2 shadow-lg"
+              className="absolute -left-4 top-10 bg-gold text-burgundy text-xs font-medium rounded-full px-4 py-2 shadow-glow-gold"
               animate={{ y: [0, -10, 0] }}
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
             >
               +120 puntos ✨
             </motion.span>
             <motion.span
-              className="absolute -right-2 bottom-16 bg-crimson text-pearl text-xs font-medium rounded-full px-4 py-2 shadow-lg"
+              className="absolute -right-2 bottom-16 bg-crimson text-pearl text-xs font-medium rounded-full px-4 py-2 shadow-glow-crimson"
               animate={{ y: [0, 10, 0] }}
               transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
             >
