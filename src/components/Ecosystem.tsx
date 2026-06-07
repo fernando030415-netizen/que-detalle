@@ -1,63 +1,133 @@
+"use client";
+
+import { motion } from "framer-motion";
 import Reveal from "./Reveal";
 
 const pillars = [
-  {
-    n: "01",
-    title: "El kit físico",
-    desc: "Cada caja trae un código único que activa tu acceso al ecosistema digital de la marca.",
-  },
-  {
-    n: "02",
-    title: "Retos de conexión",
-    desc: "Activaciones semanales para vivir en pareja — sencillas, sensoriales, memorables.",
-  },
-  {
-    n: "03",
-    title: "Sorteos exclusivos",
-    desc: "Solo quienes tienen un kit activo participan por experiencias y joyería de edición limitada.",
-  },
-  {
-    n: "04",
-    title: "Tienda dentro de la app",
-    desc: "Acceso anticipado, precios preferenciales y la función «regalo sorpresa».",
-  },
+  { emoji: "📦", title: "El kit físico", desc: "Cada caja trae un código que activa tu acceso a la app." },
+  { emoji: "🎯", title: "Retos semanales", desc: "Activaciones divertidas para vivir en pareja, juntos." },
+  { emoji: "🎰", title: "Sorteos exclusivos", desc: "Cenas, viajes y joyería — solo para miembros activos." },
+  { emoji: "💝", title: "Regalo sorpresa", desc: "Compra para tu pareja sin que lo vea venir." },
 ];
 
 export default function Ecosystem() {
   return (
-    <section id="ecosistema" className="bg-cream py-28 px-6 sm:px-10">
+    <section id="ecosistema" className="bg-pearl py-28 px-6 sm:px-10 overflow-hidden">
       <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
         <Reveal>
-          <p className="text-[11px] tracking-luxe uppercase text-gold mb-3">
-            El ecosistema Qué Detalle
+          <p className="text-[12px] tracking-luxe uppercase text-crimson font-medium mb-3">
+            ✦ El ecosistema Qué Detalle
           </p>
-          <h2 className="font-display font-light tracking-tight text-4xl sm:text-5xl leading-tight mb-6">
-            Un regalo que sigue dando, mucho después de abrirse.
+          <h2 className="font-display text-4xl sm:text-5xl leading-tight mb-6 text-burgundy">
+            El regalo es solo el inicio.{" "}
+            <span className="italic text-crimson">La experiencia sigue en tu bolsillo.</span>
           </h2>
-          <p className="text-ink/70 leading-relaxed mb-8 max-w-md">
-            Ninguna otra marca conecta un objeto físico con una experiencia
-            digital diseñada para fortalecer la relación de quienes lo reciben.
-            Esa es nuestra promesa: el regalo es solo el comienzo.
+          <p className="text-burgundy/70 leading-relaxed mb-8 max-w-md">
+            Cada kit conecta con nuestra app — retos, sorteos y momentos
+            diseñados para que sigan viviendo algo nuevo, juntos, mucho
+            después de abrir la caja.
           </p>
-          <a
+
+          <div className="grid sm:grid-cols-2 gap-4 mb-8">
+            {pillars.map((p, i) => (
+              <Reveal key={p.title} delay={i * 0.08}>
+                <motion.div
+                  whileHover={{ x: 6 }}
+                  className="flex items-start gap-3 bg-champagne/50 rounded-2xl p-4"
+                >
+                  <span className="text-2xl">{p.emoji}</span>
+                  <div>
+                    <p className="font-display text-base text-burgundy">{p.title}</p>
+                    <p className="text-xs text-burgundy/60 leading-relaxed">{p.desc}</p>
+                  </div>
+                </motion.div>
+              </Reveal>
+            ))}
+          </div>
+
+          <motion.a
             href="#"
-            className="inline-block text-xs tracking-luxe uppercase bg-ink text-cream rounded-full px-8 py-4 hover:bg-gold hover:text-ink transition-colors"
+            whileHover={{ scale: 1.04 }}
+            whileTap={{ scale: 0.97 }}
+            className="inline-block text-sm font-medium bg-burgundy text-pearl rounded-full px-8 py-4 hover:bg-crimson transition-colors"
           >
-            Conoce cómo funciona la app
-          </a>
+            📲 Mira la app en acción
+          </motion.a>
         </Reveal>
 
-        <div className="grid sm:grid-cols-2 gap-px bg-line">
-          {pillars.map((p, i) => (
-            <Reveal key={p.n} delay={i * 0.1} className="h-full">
-              <div className="bg-cream p-7 h-full flex flex-col gap-3">
-                <span className="font-display italic text-2xl text-gold">{p.n}</span>
-                <h3 className="font-display text-xl">{p.title}</h3>
-                <p className="text-sm text-ink/60 leading-relaxed">{p.desc}</p>
+        {/* Mock animado de teléfono mostrando la app */}
+        <Reveal delay={0.15}>
+          <div className="relative flex justify-center">
+            <motion.div
+              className="absolute w-72 h-72 rounded-full bg-blush/50 blur-3xl"
+              animate={{ scale: [1, 1.12, 1] }}
+              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+            />
+            <motion.div
+              animate={{ y: [0, -14, 0] }}
+              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+              className="relative w-64 sm:w-72 rounded-[2.5rem] border-[10px] border-burgundy bg-pearl shadow-2xl shadow-burgundy/20 overflow-hidden"
+            >
+              <div className="bg-gradient-to-b from-blush to-champagne px-5 pt-7 pb-6">
+                <p className="text-[10px] tracking-luxe uppercase text-burgundy/50 mb-1">Nuestro espacio</p>
+                <p className="font-display text-lg text-burgundy">Valentina & Mateo 💍</p>
+                <p className="text-[11px] text-burgundy/60 mt-1">Juntos hace 847 días</p>
+
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.3, duration: 0.6 }}
+                  className="mt-5 bg-pearl rounded-2xl p-4 shadow-sm"
+                >
+                  <p className="text-[10px] tracking-luxe uppercase text-crimson font-medium mb-1">Reto de la semana</p>
+                  <p className="text-sm text-burgundy leading-snug">
+                    "Cocinen juntos algo que nunca hayan probado 🍳"
+                  </p>
+                  <div className="mt-3 h-1.5 w-full bg-champagne rounded-full overflow-hidden">
+                    <motion.div
+                      className="h-full bg-crimson rounded-full"
+                      initial={{ width: "0%" }}
+                      whileInView={{ width: "65%" }}
+                      viewport={{ once: true }}
+                      transition={{ delay: 0.6, duration: 1.2, ease: "easeOut" }}
+                    />
+                  </div>
+                </motion.div>
+
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.6, duration: 0.6 }}
+                  className="mt-3 flex items-center gap-2 bg-pearl rounded-2xl p-3 shadow-sm"
+                >
+                  <span className="text-xl">🎰</span>
+                  <p className="text-xs text-burgundy">Sorteo activo: <span className="font-medium">Cena para dos</span></p>
+                </motion.div>
               </div>
-            </Reveal>
-          ))}
-        </div>
+              <div className="h-10 bg-pearl flex items-center justify-center">
+                <div className="w-24 h-1 rounded-full bg-burgundy/20" />
+              </div>
+            </motion.div>
+
+            {/* Chips flotantes */}
+            <motion.span
+              className="absolute -left-4 top-10 bg-gold text-burgundy text-xs font-medium rounded-full px-4 py-2 shadow-lg"
+              animate={{ y: [0, -10, 0] }}
+              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+            >
+              +120 puntos ✨
+            </motion.span>
+            <motion.span
+              className="absolute -right-2 bottom-16 bg-crimson text-pearl text-xs font-medium rounded-full px-4 py-2 shadow-lg"
+              animate={{ y: [0, 10, 0] }}
+              transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+            >
+              ¡Reto completado! 🎉
+            </motion.span>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

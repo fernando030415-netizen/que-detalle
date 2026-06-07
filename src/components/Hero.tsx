@@ -4,29 +4,46 @@ import { motion } from "framer-motion";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
+// Pequeños elementos flotantes que le dan vida y calidez al hero —
+// como confeti emocional, sutil pero juguetón.
+const floaters = [
+  { symbol: "♡", top: "18%", left: "12%", size: "text-3xl", color: "text-crimson/30", duration: 7 },
+  { symbol: "✦", top: "28%", left: "82%", size: "text-2xl", color: "text-gold/50", duration: 5.5 },
+  { symbol: "♡", top: "68%", left: "8%", size: "text-2xl", color: "text-blush", duration: 6.5 },
+  { symbol: "✦", top: "76%", left: "88%", size: "text-3xl", color: "text-crimson/20", duration: 8 },
+  { symbol: "♡", top: "12%", left: "70%", size: "text-xl", color: "text-gold/40", duration: 6 },
+];
+
 export default function Hero() {
   return (
-    <section className="relative h-screen min-h-[640px] w-full overflow-hidden bg-ink">
-      {/* Fondo cinematográfico — placeholder con degradado hasta tener video de marca */}
-      <motion.div
-        className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(212,175,55,0.16),transparent_55%),radial-gradient(circle_at_75%_75%,rgba(230,205,133,0.08),transparent_50%)]"
-        initial={{ opacity: 0, scale: 1.08 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 2.2, ease }}
-      />
-      <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-ink/70" />
+    <section className="relative h-screen min-h-[640px] w-full overflow-hidden bg-gradient-to-br from-blush via-pearl to-champagne">
+      {/* Glow cálido de fondo */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_25%_25%,rgba(215,38,56,0.10),transparent_50%),radial-gradient(circle_at_80%_70%,rgba(212,175,55,0.14),transparent_55%)]" />
+
+      {/* Elementos flotantes animados */}
+      {floaters.map((f, i) => (
+        <motion.span
+          key={i}
+          className={`absolute select-none pointer-events-none font-display ${f.size} ${f.color}`}
+          style={{ top: f.top, left: f.left }}
+          animate={{ y: [0, -22, 0], rotate: [0, 8, 0], opacity: [0.5, 1, 0.5] }}
+          transition={{ duration: f.duration, repeat: Infinity, ease: "easeInOut", delay: i * 0.4 }}
+        >
+          {f.symbol}
+        </motion.span>
+      ))}
 
       <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-6">
         <motion.p
-          className="font-body text-[11px] sm:text-xs tracking-luxe uppercase text-gold-soft mb-6"
+          className="font-body text-[12px] sm:text-xs tracking-luxe uppercase text-crimson font-medium mb-6"
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2, ease }}
         >
-          Kits experienciales · Joyería · Momentos de lujo
+          ✦ Kits experienciales · Joyería · Momentos para recordar ✦
         </motion.p>
 
-        <h1 className="font-display font-light tracking-tight text-cream text-5xl sm:text-7xl lg:text-8xl leading-[1.05] max-w-4xl">
+        <h1 className="font-display text-burgundy text-5xl sm:text-7xl lg:text-[5.5rem] leading-[1.08] max-w-4xl">
           <motion.span
             className="block"
             initial={{ opacity: 0, y: 28 }}
@@ -41,44 +58,68 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.6, ease }}
           >
-            <span className="italic text-gold-soft">Es un momento</span> que se queda.
+            Es{" "}
+            <span className="italic text-crimson relative inline-block">
+              complicidad
+              <motion.svg
+                className="absolute -bottom-2 left-0 w-full"
+                height="10"
+                viewBox="0 0 200 10"
+                initial={{ pathLength: 0, opacity: 0 }}
+                animate={{ pathLength: 1, opacity: 1 }}
+                transition={{ duration: 1, delay: 1.2, ease }}
+              >
+                <motion.path
+                  d="M2 7 Q 100 -2 198 7"
+                  fill="none"
+                  stroke="#D4AF37"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                />
+              </motion.svg>
+            </span>{" "}
+            que se queda.
           </motion.span>
         </h1>
 
         <motion.p
-          className="mt-8 max-w-xl text-cream/70 font-body text-base sm:text-lg leading-relaxed"
+          className="mt-8 max-w-xl text-burgundy/70 font-body text-base sm:text-lg leading-relaxed"
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.85, ease }}
+          transition={{ duration: 0.8, delay: 0.9, ease }}
         >
-          Transformamos lo cotidiano en experiencias sensoriales para parejas —
-          piezas de joyería, kits de conexión y rituales pensados para quienes
-          ya no quieren regalar lo de siempre.
+          Creamos experiencias sensoriales para parejas — pequeños rituales,
+          joyería con significado y sorpresas que convierten lo cotidiano
+          en algo que se queda en el corazón.
         </motion.p>
 
         <motion.div
           className="mt-10 flex flex-col sm:flex-row items-center gap-4"
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1.05, ease }}
+          transition={{ duration: 0.8, delay: 1.1, ease }}
         >
-          <a
+          <motion.a
             href="#colecciones"
-            className="font-body text-xs tracking-luxe uppercase bg-gold text-ink rounded-full px-8 py-4 hover:bg-gold-soft transition-colors"
+            whileHover={{ scale: 1.05, rotate: -1 }}
+            whileTap={{ scale: 0.97 }}
+            className="font-body text-sm font-medium bg-crimson text-pearl rounded-full px-8 py-4 shadow-lg shadow-crimson/20 hover:bg-burgundy transition-colors"
           >
-            Encuentra el regalo perfecto
-          </a>
-          <a
-            href="#ecosistema"
-            className="font-body text-xs tracking-luxe uppercase text-cream border border-cream/30 rounded-full px-8 py-4 hover:border-cream transition-colors"
+            🎁 Descubre tu kit perfecto
+          </motion.a>
+          <motion.a
+            href="#parejas"
+            whileHover={{ scale: 1.05, rotate: 1 }}
+            whileTap={{ scale: 0.97 }}
+            className="font-body text-sm font-medium text-burgundy border-2 border-burgundy/25 rounded-full px-8 py-4 hover:border-burgundy hover:bg-pearl/60 transition-colors"
           >
-            Descubre el ecosistema
-          </a>
+            Ver historias reales
+          </motion.a>
         </motion.div>
       </div>
 
       <motion.div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 text-cream/50 text-[10px] tracking-luxe uppercase"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 text-burgundy/50 text-[11px] tracking-luxe uppercase"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1, delay: 1.4 }}
@@ -88,7 +129,7 @@ export default function Hero() {
           transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
           className="inline-block"
         >
-          Desliza para descubrir
+          ↓ Descubre la experiencia
         </motion.span>
       </motion.div>
     </section>

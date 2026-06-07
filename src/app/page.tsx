@@ -4,6 +4,7 @@ import Occasions from "@/components/Occasions";
 import FeaturedKit from "@/components/FeaturedKit";
 import Ecosystem from "@/components/Ecosystem";
 import RaffleBanner from "@/components/RaffleBanner";
+import RealCouples from "@/components/RealCouples";
 import Footer from "@/components/Footer";
 
 export default function Home() {
@@ -14,6 +15,7 @@ export default function Home() {
       <Occasions />
       <FeaturedKit />
       <RaffleBanner />
+      <RealCouples />
       <Ecosystem />
       <Footer />
     </div>

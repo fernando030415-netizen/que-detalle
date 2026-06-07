@@ -1,15 +1,18 @@
 @import "tailwindcss";
 
-/* Paleta Qué Detalle — Opción A: marfil cálido + dorado + carbón suave
-   (mantiene el lujo y el dorado de marca, pero cambia el negro por un
-   tono cálido y cercano, más coherente con una marca emocional/sensorial) */
+/* Paleta Qué Detalle — "Classic Romance"
+   Cálida, emocional, romántica. Pensada para conectar, no para
+   impresionar con frialdad. El dorado sigue presente como acento
+   de lujo, pero ahora todo respira cercanía y complicidad. */
 @theme {
-  --color-cream: #faf3e8;       /* marfil cálido — fondo principal */
-  --color-ivory: #fffdfa;       /* casi blanco, para tarjetas/superficies */
-  --color-ink: #2b2722;         /* carbón cálido — texto, NO negro puro */
-  --color-gold: #d4af37;        /* dorado de marca */
-  --color-gold-soft: #e8d39c;   /* dorado claro — hover / acentos suaves */
-  --color-line: #e9ddc9;        /* líneas y separadores sutiles */
+  --color-pearl: #faf5f0;       /* fondo principal — blanco cálido */
+  --color-blush: #f8c8dc;       /* rosa — calidez, ternura */
+  --color-champagne: #f4e1c6;   /* fondos suaves, tarjetas */
+  --color-burgundy: #8b1e3f;    /* texto y anclas — profundo, romántico */
+  --color-crimson: #d72638;     /* energía — CTAs, momentos de impulso */
+  --color-gold: #d4af37;        /* acentos de lujo */
+  --color-line: #f1ddd6;        /* separadores sutiles */
+
   --font-display: var(--font-display);
   --font-body: var(--font-body);
 }
@@ -22,7 +25,7 @@ body {
   font-family: var(--font-display);
 }
 
-/* Letter-spacing utilitario para el tono editorial/lujo */
+/* Letter-spacing utilitario para el tono editorial */
 .tracking-luxe {
-  letter-spacing: 0.22em;
+  letter-spacing: 0.18em;
 }

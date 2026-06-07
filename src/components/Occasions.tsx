@@ -1,44 +1,50 @@
+"use client";
+
+import { motion } from "framer-motion";
 import Reveal from "./Reveal";
 
 const occasions = [
-  { name: "Aniversario", desc: "Para celebrar el tiempo que han construido juntos" },
-  { name: "Solo porque sí", desc: "El gesto más poderoso no necesita una excusa" },
-  { name: "San Valentín", desc: "Una declaración que se siente, no solo se dice" },
-  { name: "Reconciliación", desc: "Para los momentos en que las palabras no alcanzan" },
+  { name: "Aniversario", emoji: "💍", desc: "Para celebrar el tiempo que han construido juntos", bg: "bg-blush" },
+  { name: "Solo porque sí", emoji: "✨", desc: "El gesto más poderoso no necesita una excusa", bg: "bg-champagne" },
+  { name: "San Valentín", emoji: "🌹", desc: "Una declaración que se siente, no solo se dice", bg: "bg-blush" },
+  { name: "Reconciliación", emoji: "🤍", desc: "Para los momentos en que las palabras no alcanzan", bg: "bg-champagne" },
 ];
 
 export default function Occasions() {
   return (
-    <section id="ocasiones" className="bg-cream py-28 px-6 sm:px-10">
+    <section id="ocasiones" className="bg-pearl py-28 px-6 sm:px-10">
       <div className="max-w-6xl mx-auto">
         <Reveal>
-          <p className="text-[11px] tracking-luxe uppercase text-gold mb-3">
-            Encuentra tu momento
+          <p className="text-[12px] tracking-luxe uppercase text-crimson font-medium mb-3">
+            ✦ Encuentra tu momento
           </p>
-          <h2 className="font-display font-light tracking-tight text-4xl sm:text-5xl max-w-xl leading-tight mb-16">
-            No buscamos qué regalar. Buscamos qué hacer sentir.
+          <h2 className="font-display text-4xl sm:text-5xl max-w-xl leading-tight mb-16 text-burgundy">
+            No buscamos qué regalar.{" "}
+            <span className="italic text-crimson">Buscamos qué hacer sentir.</span>
           </h2>
         </Reveal>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-line">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {occasions.map((o, i) => (
             <Reveal key={o.name} delay={i * 0.1} className="h-full">
-              <a
+              <motion.a
                 href="#colecciones"
-                className="group bg-cream p-8 min-h-[220px] flex flex-col justify-between hover:bg-ink transition-colors duration-300"
+                whileHover={{ y: -10, rotate: i % 2 === 0 ? -2 : 2 }}
+                transition={{ type: "spring", stiffness: 300, damping: 18 }}
+                className={`group ${o.bg} rounded-3xl p-8 h-full min-h-[230px] flex flex-col justify-between shadow-sm hover:shadow-xl hover:shadow-burgundy/10 transition-shadow`}
               >
-                <span className="text-[10px] tracking-luxe uppercase text-gold group-hover:text-gold-soft">
-                  Ocasión
-                </span>
+                <motion.span
+                  className="text-4xl"
+                  whileHover={{ scale: 1.3, rotate: 12 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 12 }}
+                >
+                  {o.emoji}
+                </motion.span>
                 <div>
-                  <h3 className="font-display text-2xl mb-2 group-hover:text-cream transition-colors">
-                    {o.name}
-                  </h3>
-                  <p className="text-sm text-ink/60 group-hover:text-cream/60 transition-colors leading-relaxed">
-                    {o.desc}
-                  </p>
+                  <h3 className="font-display text-2xl mb-2 text-burgundy">{o.name}</h3>
+                  <p className="text-sm text-burgundy/60 leading-relaxed">{o.desc}</p>
                 </div>
-              </a>
+              </motion.a>
             </Reveal>
           ))}
         </div>

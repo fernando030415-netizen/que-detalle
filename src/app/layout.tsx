@@ -1,18 +1,17 @@
 import type { Metadata } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import { Playfair_Display, Montserrat } from "next/font/google";
 import "./globals.css";
 
-// Fraunces — serif moderna y "óptica" (varía de peso/tamaño con elegancia,
-// como las fuentes display de Apple). Da el toque "bonito" y cuidado.
-const display = Fraunces({
+// Playfair Display — la serif romántica y editorial de la identidad de marca.
+const display = Playfair_Display({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
 });
 
-// Inter — sans-serif limpia y neutral, muy cercana al espíritu de SF Pro.
-const body = Inter({
+// Montserrat — la sans-serif cálida y geométrica de la identidad de marca.
+const body = Montserrat({
   variable: "--font-body",
   subsets: ["latin"],
   weight: ["300", "400", "500", "600"],
@@ -21,7 +20,7 @@ const body = Inter({
 export const metadata: Metadata = {
   title: "Qué Detalle — La experiencia de regalar",
   description:
-    "Kits experienciales y joyería de alto valor para parejas que quieren transformar momentos cotidianos en recuerdos inolvidables.",
+    "Kits experienciales y joyería para parejas que quieren transformar momentos cotidianos en recuerdos inolvidables, llenos de complicidad y emoción.",
 };
 
 export default function RootLayout({
@@ -31,7 +30,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" className={`${display.variable} ${body.variable} h-full`}>
-      <body className="min-h-full flex flex-col bg-[--color-cream] text-[--color-ink] antialiased">
+      <body className="min-h-full flex flex-col bg-pearl text-burgundy antialiased">
         {children}
       </body>
     </html>
