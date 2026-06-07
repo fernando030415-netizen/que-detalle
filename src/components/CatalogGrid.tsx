@@ -12,9 +12,9 @@ const accentClass: Record<Product["accent"], string> = {
 };
 
 const categories: Product["category"][] = [
-  "Kits experienciales",
-  "Joyería",
-  "Alto valor",
+  "Flores y Arreglos",
+  "Kits de Pareja",
+  "Experiencias Premium",
 ];
 
 export default function CatalogGrid({ products }: { products: Product[] }) {
