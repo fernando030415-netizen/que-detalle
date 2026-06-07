@@ -8,7 +8,12 @@ export type Product = {
   longDesc: string;
   includes: string[];
   accent: "blush" | "champagne";
-  category: "Flores y Arreglos" | "Kits de Pareja" | "Experiencias Premium";
+  category:
+    | "Anchetas"
+    | "Flores y Arreglos"
+    | "Kits de Pareja"
+    | "Merch de Pareja"
+    | "Experiencias Premium";
   /** true = disponible para comprar ya; false = "Próximamente" (genera expectativa sin comprometer inventario) */
   launch: boolean;
   /**
@@ -25,7 +30,7 @@ export type Product = {
 export const products: Product[] = [
   {
     slug: "ramo-elegancia-eterna",
-    tag: "Ramo insignia",
+    tag: "Ramo grande",
     emoji: "🌹",
     name: "Ramo Elegancia Eterna",
     price: "$ 175.000 COP",
@@ -50,7 +55,7 @@ export const products: Product[] = [
   },
   {
     slug: "por-siempre-a-tu-lado",
-    tag: "Kit de pareja",
+    tag: "Kit de vaso de pareja",
     emoji: "☕",
     name: "Por Siempre a Tu Lado",
     price: "$ 135.000 COP",
@@ -75,7 +80,7 @@ export const products: Product[] = [
   },
   {
     slug: "abrazo-de-peluche",
-    tag: "Combo tierno",
+    tag: "Ramo + peluche",
     emoji: "🧸",
     name: "Abrazo de Peluche",
     price: "$ 165.000 COP",
@@ -89,7 +94,7 @@ export const products: Product[] = [
       "Listón satinado Qué Detalle",
     ],
     accent: "blush",
-    category: "Kits de Pareja",
+    category: "Flores y Arreglos",
     launch: true,
     image: "/productos/abrazo-de-peluche/principal.jpg",
     gallery: [
@@ -125,7 +130,7 @@ export const products: Product[] = [
   },
   {
     slug: "cumpleanos-de-lujo",
-    tag: "Experiencia premium",
+    tag: "Ancheta grande",
     emoji: "🎂",
     name: "Cumpleaños de Lujo",
     price: "$ 390.000 COP",
@@ -139,7 +144,7 @@ export const products: Product[] = [
       "Rosas preservadas de larga duración + listón satinado",
     ],
     accent: "blush",
-    category: "Experiencias Premium",
+    category: "Anchetas",
     launch: true,
     image: "/productos/cumpleanos-de-lujo/principal.jpg",
     gallery: [
@@ -150,7 +155,7 @@ export const products: Product[] = [
   },
   {
     slug: "caja-sorpresa-borgona",
-    tag: "Caja sorpresa",
+    tag: "Ancheta mediana",
     emoji: "🎀",
     name: "Caja Sorpresa Borgoña",
     price: "$ 145.000 COP",
@@ -164,7 +169,7 @@ export const products: Product[] = [
       "Tarjeta dedicatoria escrita a mano",
     ],
     accent: "champagne",
-    category: "Experiencias Premium",
+    category: "Anchetas",
     launch: true,
     image: "/productos/caja-sorpresa-borgona/principal.jpg",
     gallery: [

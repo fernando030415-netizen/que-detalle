@@ -3,6 +3,8 @@
 import { motion } from "framer-motion";
 
 const words = [
+  "Anchetas",
+  "✦",
   "Flores y Arreglos",
   "✦",
   "Kits de Pareja",

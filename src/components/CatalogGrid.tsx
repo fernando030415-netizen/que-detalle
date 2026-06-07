@@ -12,8 +12,10 @@ const accentClass: Record<Product["accent"], string> = {
 };
 
 const categories: Product["category"][] = [
+  "Anchetas",
   "Flores y Arreglos",
   "Kits de Pareja",
+  "Merch de Pareja",
   "Experiencias Premium",
 ];
 
