@@ -20,7 +20,7 @@ const body = Montserrat({
 export const metadata: Metadata = {
   title: "Qué Detalle — La experiencia de regalar",
   description:
-    "Kits experienciales y joyería para parejas que quieren transformar momentos cotidianos en recuerdos inolvidables, llenos de complicidad y emoción.",
+    "Anchetas, flores y regalos para parejas — y una app que las ayuda a comunicarse mejor, transformando lo cotidiano en recuerdos inolvidables.",
 };
 
 export default function RootLayout({

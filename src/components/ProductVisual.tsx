@@ -9,6 +9,17 @@ import { motion } from "framer-motion";
  * animado como respaldo. Así puedes ir agregando fotos de a poco
  * sin que nada se vea roto mientras tanto.
  *
+ * Las fotos vienen en PNG sin fondo — el producto "flota" sobre la
+ * tarjeta. Para que se sienta como un objeto real (y no una pegatina)
+ * le damos:
+ *   1. Una sombra de contacto ovalada en el piso de la tarjeta —
+ *      ancla el objeto al espacio en vez de dejarlo suspendido.
+ *   2. Un drop-shadow suave en tono borgoña sobre la propia silueta —
+ *      le da volumen y separación del fondo.
+ *   3. Una flotación constante y sutil + una reacción de "despegue"
+ *      al pasar el cursor — el detalle de movimiento que hace que
+ *      sienta vivo, no estático.
+ *
  * Precarga la imagen vía JS (en vez de confiar en onError del <img>)
  * porque en SSR el navegador puede empezar a cargar — y fallar — la
  * imagen antes de que React hidrate y conecte el manejador de error.
@@ -46,15 +57,37 @@ export default function ProductVisual({
 
   if (status === "ok" && image) {
     return (
-      // Foto real "sin fondo de color": se muestra completa y limpia,
-      // flotando sobre un fondo neutro — sin bloques de color detrás
-      // que compitan con la fotografía del producto.
-      // eslint-disable-next-line @next/next/no-img-element
-      <img
-        src={image}
-        alt={alt}
-        className="absolute inset-0 w-full h-full object-contain p-6 sm:p-8 drop-shadow-[0_18px_34px_rgba(139,30,63,0.16)]"
-      />
+      <div className="absolute inset-0 flex items-center justify-center p-7 sm:p-9">
+        {/* Sombra de contacto — ancla el objeto "flotante" al piso de la tarjeta */}
+        <div className="absolute bottom-[12%] left-1/2 -translate-x-1/2 w-[58%] h-[13%] rounded-[50%] bg-burgundy/20 blur-xl" />
+
+        <motion.img
+          src={image}
+          alt={alt}
+          className="relative w-full h-full object-contain [filter:drop-shadow(0_22px_28px_rgba(139,30,63,0.22))]"
+          initial={{ opacity: 0, y: 18, scale: 0.96 }}
+          animate={{
+            opacity: 1,
+            y: [0, -9, 0],
+            scale: 1,
+          }}
+          transition={{
+            opacity: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
+            scale: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
+            y: {
+              duration: 5,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: 0.6,
+            },
+          }}
+          whileHover={{
+            scale: 1.045,
+            rotate: -1.2,
+            transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+          }}
+        />
+      </div>
     );
   }
 

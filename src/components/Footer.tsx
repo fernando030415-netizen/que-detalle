@@ -6,9 +6,10 @@ export default function Footer() {
           <div className="lg:col-span-2">
             <p className="font-display text-2xl mb-4">Qué <span className="text-gold">❀</span> Detalle</p>
             <p className="text-sm text-pearl/60 leading-relaxed max-w-sm">
-              Kits experienciales, joyería y regalos de alto valor para parejas
-              que quieren convertir lo cotidiano en algo memorable. Hecho en
-              Colombia, con mucho corazón.
+              Anchetas, flores y regalos de alto valor — más una app que
+              ayuda a las parejas a comunicarse mejor y a convertir lo
+              cotidiano en algo memorable. Hecho en Colombia, con mucho
+              corazón.
             </p>
           </div>
           <div>
@@ -17,7 +18,7 @@ export default function Footer() {
               <li><a href="#ocasiones" className="hover:text-pearl">Ocasiones</a></li>
               <li><a href="#colecciones" className="hover:text-pearl">Colecciones</a></li>
               <li><a href="#parejas" className="hover:text-pearl">Parejas reales</a></li>
-              <li><a href="#ecosistema" className="hover:text-pearl">El Kit + App</a></li>
+              <li><a href="#ecosistema" className="hover:text-pearl">La app</a></li>
             </ul>
           </div>
           <div>

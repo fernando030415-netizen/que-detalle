@@ -7,7 +7,7 @@ import { products } from "@/lib/products";
 export const metadata = {
   title: "Catálogo — Qué Detalle",
   description:
-    "Joyería, kits experienciales y regalos de alto valor para parejas. Descubre toda la colección Qué Detalle.",
+    "Anchetas, flores y regalos de alto valor para parejas. Descubre toda la colección Qué Detalle.",
 };
 
 export default function TiendaPage() {
@@ -24,8 +24,8 @@ export default function TiendaPage() {
             <span className="italic text-crimson">una historia distinta.</span>
           </h1>
           <p className="text-burgundy/70 leading-relaxed mt-6 max-w-xl">
-            Explora joyería, kits experienciales y ediciones de alto valor —
-            cada uno conectado al ecosistema Qué Detalle: retos, sorteos y
+            Explora anchetas, flores y detalles de alto valor — cada uno
+            conectado al ecosistema Qué Detalle: retos, sorteos y
             momentos para vivir en pareja.
           </p>
           <Link

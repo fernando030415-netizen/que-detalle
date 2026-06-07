@@ -17,7 +17,7 @@ export type Product = {
   launch: boolean;
   /**
    * Ruta de la foto principal del producto, relativa a /public.
-   * Ejemplo: "/productos/ramo-elegancia-eterna/principal.jpg"
+   * Ejemplo: "/productos/ramo-elegancia-eterna/principal.png"
    * Si está vacío o el archivo no existe, la tienda muestra el emoji animado como respaldo —
    * así puedes ir agregando fotos de a poco sin romper nada.
    */
@@ -45,12 +45,8 @@ export const products: Product[] = [
     accent: "blush",
     category: "Flores y Arreglos",
     launch: true,
-    image: "/productos/ramo-elegancia-eterna/principal.jpg",
-    gallery: [
-      "/productos/ramo-elegancia-eterna/principal.jpg",
-      "/productos/ramo-elegancia-eterna/detalle-1.jpg",
-      "/productos/ramo-elegancia-eterna/detalle-2.jpg",
-    ],
+    image: "/productos/ramo-elegancia-eterna/principal.png",
+    gallery: ["/productos/ramo-elegancia-eterna/principal.png"],
   },
   {
     slug: "por-siempre-a-tu-lado",
@@ -70,10 +66,10 @@ export const products: Product[] = [
     accent: "champagne",
     category: "Anchetas",
     launch: true,
-    image: "/productos/por-siempre-a-tu-lado/principal.jpg",
+    image: "/productos/por-siempre-a-tu-lado/principal.png",
     gallery: [
-      "/productos/por-siempre-a-tu-lado/principal.jpg",
-      "/productos/por-siempre-a-tu-lado/detalle-1.jpg",
+      "/productos/por-siempre-a-tu-lado/principal.png",
+      "/productos/por-siempre-a-tu-lado/detalle-1.png",
     ],
   },
   {
@@ -94,12 +90,8 @@ export const products: Product[] = [
     accent: "blush",
     category: "Flores y Arreglos",
     launch: true,
-    image: "/productos/abrazo-de-peluche/principal.jpg",
-    gallery: [
-      "/productos/abrazo-de-peluche/principal.jpg",
-      "/productos/abrazo-de-peluche/detalle-1.jpg",
-      "/productos/abrazo-de-peluche/detalle-2.jpg",
-    ],
+    image: "/productos/abrazo-de-peluche/principal.png",
+    gallery: ["/productos/abrazo-de-peluche/principal.png"],
   },
   {
     slug: "brindis-y-dulzura",
@@ -119,12 +111,8 @@ export const products: Product[] = [
     accent: "champagne",
     category: "Experiencias Premium",
     launch: true,
-    image: "/productos/brindis-y-dulzura/principal.jpg",
-    gallery: [
-      "/productos/brindis-y-dulzura/principal.jpg",
-      "/productos/brindis-y-dulzura/detalle-1.jpg",
-      "/productos/brindis-y-dulzura/detalle-2.jpg",
-    ],
+    image: "/productos/brindis-y-dulzura/principal.png",
+    gallery: ["/productos/brindis-y-dulzura/principal.png"],
   },
   {
     slug: "cumpleanos-de-lujo",
@@ -144,12 +132,8 @@ export const products: Product[] = [
     accent: "blush",
     category: "Anchetas",
     launch: true,
-    image: "/productos/cumpleanos-de-lujo/principal.jpg",
-    gallery: [
-      "/productos/cumpleanos-de-lujo/principal.jpg",
-      "/productos/cumpleanos-de-lujo/detalle-1.jpg",
-      "/productos/cumpleanos-de-lujo/detalle-2.jpg",
-    ],
+    image: "/productos/cumpleanos-de-lujo/principal.png",
+    gallery: ["/productos/cumpleanos-de-lujo/principal.png"],
   },
   {
     slug: "caja-sorpresa-borgona",
@@ -169,11 +153,10 @@ export const products: Product[] = [
     accent: "champagne",
     category: "Anchetas",
     launch: true,
-    image: "/productos/caja-sorpresa-borgona/principal.jpg",
+    image: "/productos/caja-sorpresa-borgona/principal.png",
     gallery: [
-      "/productos/caja-sorpresa-borgona/principal.jpg",
-      "/productos/caja-sorpresa-borgona/detalle-1.jpg",
-      "/productos/caja-sorpresa-borgona/detalle-2.jpg",
+      "/productos/caja-sorpresa-borgona/principal.png",
+      "/productos/caja-sorpresa-borgona/detalle-1.png",
     ],
   },
 ];

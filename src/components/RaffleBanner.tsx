@@ -29,7 +29,7 @@ export default function RaffleBanner() {
               🎰 Sorteo activo · Solo para miembros del ecosistema
             </p>
             <h3 className="font-display italic text-2xl sm:text-3xl text-pearl">
-              Cena para dos + Kit Edición Especial
+              Cena para dos + Detalle Edición Especial
             </h3>
           </div>
           <div className="flex items-center gap-6">

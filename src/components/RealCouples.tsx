@@ -7,7 +7,7 @@ const stories = [
   {
     names: "Valentina & Mateo",
     quote: "Hicimos el reto de la 'cita misteriosa' y terminamos llorando de risa. Ya llevamos 8 semanas seguidas sin fallar ninguna.",
-    tag: "Kit Complicidad · 8 semanas activos",
+    tag: "Reto de conexión · 8 semanas activos",
     emoji: "💌",
   },
   {
