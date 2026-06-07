@@ -37,10 +37,10 @@ export default function NavBar() {
         <span>Detalle</span>
       </a>
       <nav className="hidden md:flex items-center gap-9 text-[13px] font-medium tracking-wide">
-        <a href="#ocasiones" className="hover:text-crimson transition-colors">Ocasiones</a>
-        <a href="#colecciones" className="hover:text-crimson transition-colors">Colecciones</a>
+        <a href="#ecosistema" className="hover:text-crimson transition-colors">La app</a>
+        <a href="#ocasiones" className="hover:text-crimson transition-colors">Crecer juntos</a>
+        <a href="#colecciones" className="hover:text-crimson transition-colors">Detalles</a>
         <a href="#parejas" className="hover:text-crimson transition-colors">Parejas reales</a>
-        <a href="#ecosistema" className="hover:text-crimson transition-colors">El Kit + App</a>
       </nav>
       <Magnetic strength={0.3}>
         <motion.a

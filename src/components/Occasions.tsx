@@ -4,10 +4,10 @@ import { motion } from "framer-motion";
 import Reveal from "./Reveal";
 
 const occasions = [
-  { name: "Aniversario", emoji: "💍", desc: "Para celebrar el tiempo que han construido juntos", bg: "bg-blush" },
-  { name: "Solo porque sí", emoji: "✨", desc: "El gesto más poderoso no necesita una excusa", bg: "bg-champagne" },
-  { name: "San Valentín", emoji: "🌹", desc: "Una declaración que se siente, no solo se dice", bg: "bg-blush" },
-  { name: "Reconciliación", emoji: "🤍", desc: "Para los momentos en que las palabras no alcanzan", bg: "bg-champagne" },
+  { name: "Comunicación", emoji: "💬", desc: "Aprendan a decir lo que sienten sin que se vuelva pelea", bg: "bg-blush" },
+  { name: "Conexión diaria", emoji: "🌱", desc: "Pequeños rituales que evitan que la rutina los distancie", bg: "bg-champagne" },
+  { name: "Reavivar la chispa", emoji: "🔥", desc: "Retos y sorpresas que les recuerdan por qué se eligieron", bg: "bg-blush" },
+  { name: "Resolver juntos", emoji: "🤝", desc: "Herramientas guiadas para esos momentos difíciles", bg: "bg-champagne" },
 ];
 
 export default function Occasions() {
@@ -16,11 +16,11 @@ export default function Occasions() {
       <div className="max-w-6xl mx-auto">
         <Reveal>
           <p className="text-[12px] tracking-luxe uppercase text-crimson font-medium mb-3">
-            ✦ Encuentra tu momento
+            ✦ En lo que trabajamos juntos
           </p>
           <h2 className="font-display text-4xl sm:text-5xl max-w-xl leading-tight mb-16 text-burgundy">
-            No buscamos qué regalar.{" "}
-            <span className="italic text-crimson">Buscamos qué hacer sentir.</span>
+            No se trata de la fecha en el calendario.{" "}
+            <span className="italic text-crimson">Se trata de cómo se sienten todos los días.</span>
           </h2>
         </Reveal>
 
@@ -28,7 +28,7 @@ export default function Occasions() {
           {occasions.map((o, i) => (
             <Reveal key={o.name} delay={i * 0.1} className="h-full">
               <motion.a
-                href="#colecciones"
+                href="#ecosistema"
                 whileHover={{ y: -10, rotate: i % 2 === 0 ? -2 : 2 }}
                 transition={{ type: "spring", stiffness: 300, damping: 18 }}
                 className={`group ${o.bg} rounded-3xl p-8 h-full min-h-[230px] flex flex-col justify-between shadow-soft hover:shadow-elevated transition-elevate`}

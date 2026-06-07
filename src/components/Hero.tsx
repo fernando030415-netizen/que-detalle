@@ -64,7 +64,7 @@ export default function Hero() {
       {/* Etiqueta vertical estilo editorial — rompe la simetría */}
       <div className="hidden lg:flex absolute right-8 top-0 bottom-0 items-center z-10">
         <span className="[writing-mode:vertical-rl] rotate-180 text-[11px] tracking-[0.35em] uppercase text-pearl/40 font-medium">
-          Edición 2026 · Hecho a mano en Colombia
+          Crecer en pareja · Edición 2026
         </span>
       </div>
 
@@ -78,7 +78,7 @@ export default function Hero() {
             className="font-body text-[11px] tracking-[0.3em] uppercase text-gold/90 font-medium mb-7 flex items-center gap-3"
           >
             <span className="h-px w-10 bg-gold/60" />
-            Para quienes ya lo tienen casi todo
+            El primer ecosistema de crecimiento para parejas
           </motion.p>
 
           <h1 className="font-display text-pearl tracking-tight [text-wrap:balance]">
@@ -88,7 +88,7 @@ export default function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.3, ease }}
             >
-              Olvida lo que crees que es
+              Olvida las apps de citas.
             </motion.span>
             <motion.span
               className="block text-6xl sm:text-7xl lg:text-8xl leading-[1.02] my-2"
@@ -96,17 +96,17 @@ export default function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.45, ease }}
             >
-              un{" "}
+              Esto es{" "}
               <span className="relative inline-block text-gold">
-                regalo
+                entrenamiento
                 <motion.span
                   aria-hidden
                   className="absolute -inset-x-2 -inset-y-1 -z-10 rounded-full bg-crimson/25 blur-2xl"
                   animate={{ opacity: [0.4, 0.8, 0.4], scale: [0.95, 1.05, 0.95] }}
                   transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
                 />
-              </span>
-              .
+              </span>{" "}
+              de pareja.
             </motion.span>
             <motion.span
               className="block text-3xl sm:text-4xl lg:text-5xl text-pearl/85 font-light italic leading-snug"
@@ -114,8 +114,8 @@ export default function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.6, ease }}
             >
-              Esto se siente, se recuerda
-              <br />y se vuelve parte de la historia.
+              Retos que los acercan, conversaciones
+              <br />que sanan, y citas reales como premio.
             </motion.span>
           </h1>
 
@@ -125,9 +125,11 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.85, ease }}
           >
-            Anchetas, flores y kits curados a mano para parejas que prefieren
-            vivir momentos a acumular cosas — entregados con la misma intención
-            con la que tú elegiste a esa persona.
+            Una app que guía a la pareja a comunicarse mejor, propone retos
+            semanales que fortalecen la relación de verdad — y los premia con
+            cenas y experiencias gratis en restaurantes aliados, que canjean
+            creando un video colaborativo con el negocio. Todos ganan: ustedes
+            viven la experiencia, y la marca gana promoción genuina.
           </motion.p>
 
           <motion.div
@@ -138,24 +140,24 @@ export default function Hero() {
           >
             <Magnetic>
               <motion.a
-                href="#colecciones"
+                href="#ecosistema"
                 whileHover={{ scale: 1.04, y: -2 }}
                 whileTap={{ scale: 0.97 }}
                 transition={{ type: "spring", stiffness: 400, damping: 22 }}
                 className="inline-flex items-center gap-2 font-body text-sm font-medium bg-gold text-burgundy rounded-full pl-6 pr-2 py-2 shadow-glow-gold hover:bg-pearl transition-colors"
               >
-                Explorar la colección
+                Descubre cómo funciona
                 <span className="grid place-items-center w-9 h-9 rounded-full bg-burgundy text-pearl text-base">
                   →
                 </span>
               </motion.a>
             </Magnetic>
             <a
-              href="#parejas"
+              href="#colecciones"
               className="group inline-flex items-center gap-2 font-body text-sm text-pearl/70 hover:text-pearl transition-colors"
             >
               <span className="border-b border-pearl/30 group-hover:border-gold pb-0.5 transition-colors">
-                Ver parejas reales contando su historia
+                Ver los detalles que acompañan el camino
               </span>
               <span className="transition-transform group-hover:translate-x-1">↗</span>
             </a>

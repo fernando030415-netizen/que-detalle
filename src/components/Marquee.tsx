@@ -3,17 +3,15 @@
 import { motion } from "framer-motion";
 
 const words = [
-  "Anchetas",
+  "Comunicación en pareja",
   "✦",
-  "Flores y Arreglos",
+  "Retos que conectan",
   "✦",
-  "Kits de Pareja",
+  "Citas gratis como recompensa",
   "✦",
-  "Experiencias Premium",
+  "Anchetas y detalles curados",
   "✦",
   "Hecho con amor en Colombia",
-  "✦",
-  "Entregas en todo el país",
   "✦",
 ];
 

@@ -4,10 +4,10 @@ import { motion } from "framer-motion";
 import Reveal from "./Reveal";
 
 const pillars = [
-  { emoji: "📦", title: "El kit físico", desc: "Cada caja trae un código que activa tu acceso a la app." },
-  { emoji: "🎯", title: "Retos semanales", desc: "Activaciones divertidas para vivir en pareja, juntos." },
-  { emoji: "🎰", title: "Sorteos exclusivos", desc: "Cenas, viajes y joyería — solo para miembros activos." },
-  { emoji: "💝", title: "Regalo sorpresa", desc: "Compra para tu pareja sin que lo vea venir." },
+  { emoji: "💬", title: "Comunicación guiada", desc: "Ejercicios y conversaciones tipo terapia de pareja, pensados por expertos para hablar de lo que de verdad importa." },
+  { emoji: "🎯", title: "Retos de conexión", desc: "Actividades semanales que fortalecen la relación — no solo la entretienen." },
+  { emoji: "🎁", title: "Recompensas reales", desc: "Cumplan retos juntos y desbloqueen cenas y experiencias gratis con negocios aliados." },
+  { emoji: "🎬", title: "Canje colaborativo", desc: "Reclamen el premio creando un video junto al negocio — la pareja vive la experiencia, la marca gana promoción real." },
 ];
 
 export default function Ecosystem() {
@@ -16,16 +16,18 @@ export default function Ecosystem() {
       <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
         <Reveal>
           <p className="text-[12px] tracking-luxe uppercase text-crimson font-medium mb-3">
-            ✦ El ecosistema Qué Detalle
+            ✦ Así funciona el ecosistema
           </p>
           <h2 className="font-display text-4xl sm:text-5xl leading-tight mb-6 text-burgundy">
-            El regalo es solo el inicio.{" "}
-            <span className="italic text-crimson">La experiencia sigue en tu bolsillo.</span>
+            No es una app para conseguir pareja.{" "}
+            <span className="italic text-crimson">Es una app para mejorar la que ya tienes.</span>
           </h2>
           <p className="text-burgundy/70 leading-relaxed mb-8 max-w-md">
-            Cada kit conecta con nuestra app — retos, sorteos y momentos
-            diseñados para que sigan viviendo algo nuevo, juntos, mucho
-            después de abrir la caja.
+            Qué Detalle es un espacio que ayuda a las parejas a comunicarse
+            mejor, a resolver lo difícil sin pelear y a construir hábitos que
+            las acercan de verdad — con retos guiados que, al cumplirse, se
+            convierten en citas y experiencias reales que canjean creando
+            contenido junto a los negocios aliados.
           </p>
 
           <div className="grid sm:grid-cols-2 gap-4 mb-8">
@@ -73,7 +75,7 @@ export default function Ecosystem() {
               <div className="bg-gradient-to-b from-blush to-champagne px-5 pt-7 pb-6">
                 <p className="text-[10px] tracking-luxe uppercase text-burgundy/50 mb-1">Nuestro espacio</p>
                 <p className="font-display text-lg text-burgundy">Valentina & Mateo 💍</p>
-                <p className="text-[11px] text-burgundy/60 mt-1">Juntos hace 847 días</p>
+                <p className="text-[11px] text-burgundy/60 mt-1">Creciendo juntos hace 847 días</p>
 
                 <motion.div
                   initial={{ opacity: 0, scale: 0.9 }}
@@ -82,9 +84,9 @@ export default function Ecosystem() {
                   transition={{ delay: 0.3, duration: 0.6 }}
                   className="mt-5 bg-pearl rounded-2xl p-4 shadow-floating"
                 >
-                  <p className="text-[10px] tracking-luxe uppercase text-crimson font-medium mb-1">Reto de la semana</p>
+                  <p className="text-[10px] tracking-luxe uppercase text-crimson font-medium mb-1">Reto de conexión</p>
                   <p className="text-sm text-burgundy leading-snug">
-                    "Cocinen juntos algo que nunca hayan probado 🍳"
+                    "Cuéntense algo que nunca se han dicho 💬"
                   </p>
                   <div className="mt-3 h-1.5 w-full bg-champagne rounded-full overflow-hidden">
                     <motion.div
@@ -104,8 +106,19 @@ export default function Ecosystem() {
                   transition={{ delay: 0.6, duration: 0.6 }}
                   className="mt-3 flex items-center gap-2 bg-pearl rounded-2xl p-3 shadow-floating"
                 >
-                  <span className="text-xl">🎰</span>
-                  <p className="text-xs text-burgundy">Sorteo activo: <span className="font-medium">Cena para dos</span></p>
+                  <span className="text-xl">🎁</span>
+                  <p className="text-xs text-burgundy">Premio desbloqueado: <span className="font-medium">Cena gratis · Restaurante Solera</span></p>
+                </motion.div>
+
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.85, duration: 0.6 }}
+                  className="mt-3 flex items-center gap-2 bg-pearl rounded-2xl p-3 shadow-floating"
+                >
+                  <span className="text-xl">🎬</span>
+                  <p className="text-xs text-burgundy">Para canjear: <span className="font-medium">graben un video juntos en el lugar</span></p>
                 </motion.div>
               </div>
               <div className="h-10 bg-pearl flex items-center justify-center">
@@ -119,14 +132,14 @@ export default function Ecosystem() {
               animate={{ y: [0, -10, 0] }}
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
             >
-              +120 puntos ✨
+              +120 puntos de conexión ✨
             </motion.span>
             <motion.span
               className="hidden sm:inline-flex absolute -right-2 bottom-16 bg-crimson text-pearl text-xs font-medium rounded-full px-4 py-2 shadow-glow-crimson"
               animate={{ y: [0, 10, 0] }}
               transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
             >
-              ¡Reto completado! 🎉
+              ¡Cita gratis desbloqueada! 🎉
             </motion.span>
           </div>
         </Reveal>

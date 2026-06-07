@@ -14,11 +14,11 @@ export default function Home() {
       <NavBar />
       <Hero />
       <Marquee />
+      <Ecosystem />
       <Occasions />
       <FeaturedKit />
       <RaffleBanner />
       <RealCouples />
-      <Ecosystem />
       <Footer />
     </div>
   );
