@@ -1,4 +1,5 @@
 import NavBar from "@/components/NavBar";
+import JourneyThread from "@/components/JourneyThread";
 import Hero from "@/components/Hero";
 import Marquee from "@/components/Marquee";
 import Occasions from "@/components/Occasions";
@@ -12,6 +13,7 @@ export default function Home() {
   return (
     <div className="flex flex-col flex-1">
       <NavBar />
+      <JourneyThread />
       <Hero />
       <Marquee />
       <Ecosystem />
