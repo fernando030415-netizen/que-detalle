@@ -46,8 +46,15 @@ export default function ProductVisual({
 
   if (status === "ok" && image) {
     return (
+      // Foto real "sin fondo de color": se muestra completa y limpia,
+      // flotando sobre un fondo neutro — sin bloques de color detrás
+      // que compitan con la fotografía del producto.
       // eslint-disable-next-line @next/next/no-img-element
-      <img src={image} alt={alt} className="absolute inset-0 w-full h-full object-cover" />
+      <img
+        src={image}
+        alt={alt}
+        className="absolute inset-0 w-full h-full object-contain p-6 sm:p-8 drop-shadow-[0_18px_34px_rgba(139,30,63,0.16)]"
+      />
     );
   }
 

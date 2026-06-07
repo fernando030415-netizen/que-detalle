@@ -6,9 +6,11 @@ import Reveal from "./Reveal";
 import ProductVisual from "./ProductVisual";
 import type { Product } from "@/lib/products";
 
+// Fondo neutro y sutil "sin fondo de color" — la foto del producto
+// flota limpia, con apenas un matiz de la paleta de la marca detrás.
 const accentClass: Record<Product["accent"], string> = {
-  blush: "bg-gradient-to-br from-blush to-champagne",
-  champagne: "bg-gradient-to-br from-champagne to-blush",
+  blush: "bg-gradient-to-br from-pearl via-pearl to-blush/30",
+  champagne: "bg-gradient-to-br from-pearl via-pearl to-champagne/35",
 };
 
 export default function ProductDetail({
@@ -145,7 +147,7 @@ export default function ProductDetail({
                       transition={{ type: "spring", stiffness: 280, damping: 22 }}
                       className="h-full flex flex-col bg-pearl rounded-3xl overflow-hidden shadow-soft hover:shadow-elevated transition-elevate border border-white/60"
                     >
-                      <div className={`relative aspect-[4/5] w-full ${p.accent === "blush" ? "bg-blush" : "bg-champagne"} flex items-center justify-center overflow-hidden`}>
+                      <div className={`relative aspect-[4/5] w-full ${accentClass[p.accent]} flex items-center justify-center overflow-hidden`}>
                         <ProductVisual image={p.image} emoji={p.emoji} alt={p.name} emojiSize="text-6xl" />
                       </div>
                       <div className="p-6 flex flex-col gap-2 flex-1">

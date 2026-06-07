@@ -11,7 +11,6 @@ export type Product = {
   category:
     | "Anchetas"
     | "Flores y Arreglos"
-    | "Kits de Pareja"
     | "Merch de Pareja"
     | "Experiencias Premium";
   /** true = disponible para comprar ya; false = "Próximamente" (genera expectativa sin comprometer inventario) */
@@ -55,27 +54,26 @@ export const products: Product[] = [
   },
   {
     slug: "por-siempre-a-tu-lado",
-    tag: "Kit de vaso de pareja",
+    tag: "Vaso tipo ancheta",
     emoji: "☕",
     name: "Por Siempre a Tu Lado",
     price: "$ 135.000 COP",
-    desc: "Set de tazas personalizadas + mazo de cartas para parejas — el kit de entrada perfecto al ecosistema Qué Detalle.",
+    desc: "Set de tazas personalizadas 'Por Siempre' y 'A tu Lado' + tarjeta dedicatoria, presentadas en caja de regalo — el detalle ideal para el día a día.",
     longDesc:
-      "Un kit pensado para crear rituales: dos tazas personalizadas con las frases 'Por Siempre' y 'A tu Lado', presentadas junto a un mazo de cartas 'Conecta desde el Corazón' diseñado para conversaciones profundas en pareja. Todo en una caja de cuero rojo con asa, lista para regalar.",
+      "Un regalo pensado para acompañar el día a día: dos tazas de cerámica personalizadas con las frases 'Por Siempre' y 'A tu Lado', presentadas junto a una tarjeta dedicatoria 'Conecta desde el Corazón' en una elegante caja de regalo Qué Detalle con acabado en madera. Un gesto sencillo que se usa todos los días — y que cada vez que se usa, recuerda lo que sienten.",
     includes: [
       "Set de 2 tazas de cerámica personalizadas",
-      "Mazo de cartas 'Conecta desde el Corazón' para parejas",
-      "Caja de regalo en cuero rojo con asa",
-      "Código de activación para la app — retos y sorteos",
+      "Tarjeta dedicatoria 'Conecta desde el Corazón'",
+      "Caja de regalo Qué Detalle con detalles en madera",
+      "Empaque listo para sorprender, sin pasos extra",
     ],
     accent: "champagne",
-    category: "Kits de Pareja",
+    category: "Anchetas",
     launch: true,
     image: "/productos/por-siempre-a-tu-lado/principal.jpg",
     gallery: [
       "/productos/por-siempre-a-tu-lado/principal.jpg",
       "/productos/por-siempre-a-tu-lado/detalle-1.jpg",
-      "/productos/por-siempre-a-tu-lado/detalle-2.jpg",
     ],
   },
   {

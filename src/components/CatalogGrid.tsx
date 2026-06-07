@@ -6,15 +6,16 @@ import Reveal from "./Reveal";
 import ProductVisual from "./ProductVisual";
 import type { Product } from "@/lib/products";
 
+// Fondo neutro y sutil "sin fondo de color" — la foto del producto
+// flota limpia, con apenas un matiz de la paleta de la marca detrás.
 const accentClass: Record<Product["accent"], string> = {
-  blush: "bg-blush",
-  champagne: "bg-champagne",
+  blush: "bg-gradient-to-br from-pearl via-pearl to-blush/30",
+  champagne: "bg-gradient-to-br from-pearl via-pearl to-champagne/35",
 };
 
 const categories: Product["category"][] = [
   "Anchetas",
   "Flores y Arreglos",
-  "Kits de Pareja",
   "Merch de Pareja",
   "Experiencias Premium",
 ];

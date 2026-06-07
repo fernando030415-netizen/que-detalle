@@ -15,7 +15,10 @@ const items = launchProducts.map((p) => ({
   name: p.name,
   price: p.price,
   desc: p.desc,
-  accent: p.accent === "blush" ? "bg-blush" : "bg-champagne",
+  accent:
+    p.accent === "blush"
+      ? "bg-gradient-to-br from-pearl via-pearl to-blush/30"
+      : "bg-gradient-to-br from-pearl via-pearl to-champagne/35",
 }));
 
 export default function FeaturedKit() {
