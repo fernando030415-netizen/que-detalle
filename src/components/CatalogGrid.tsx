@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import Reveal from "./Reveal";
+import ProductVisual from "./ProductVisual";
 import type { Product } from "@/lib/products";
 
 const accentClass: Record<Product["accent"], string> = {
@@ -52,16 +53,7 @@ export default function CatalogGrid({ products }: { products: Product[] }) {
                           >
                             {it.launch ? "✦ Disponible ahora" : "🕐 Próximamente"}
                           </span>
-                          <motion.span
-                            className="text-7xl drop-shadow-sm"
-                            animate={{ y: [0, -14, 0], rotate: [0, -6, 6, 0] }}
-                            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: i * 0.4 }}
-                          >
-                            {it.emoji}
-                          </motion.span>
-                          <span className="absolute bottom-4 right-4 text-[11px] tracking-luxe uppercase text-burgundy/40">
-                            foto / video real
-                          </span>
+                          <ProductVisual image={it.image} emoji={it.emoji} alt={it.name} />
                         </div>
                         <div className="p-7 flex flex-col gap-3 flex-1">
                           <span className="text-[11px] tracking-luxe uppercase text-crimson font-medium">

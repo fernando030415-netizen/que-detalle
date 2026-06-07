@@ -3,12 +3,14 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import Reveal from "./Reveal";
+import ProductVisual from "./ProductVisual";
 import { launchProducts } from "@/lib/products";
 
 const items = launchProducts.map((p) => ({
   slug: p.slug,
   tag: p.tag,
   emoji: p.emoji,
+  image: p.image,
   name: p.name,
   price: p.price,
   desc: p.desc,
@@ -52,16 +54,7 @@ export default function FeaturedKit() {
                   <span className="absolute top-4 left-4 text-[10px] tracking-luxe uppercase font-medium bg-pearl/80 backdrop-blur-md text-crimson rounded-full px-3 py-1.5 shadow-floating border border-white/60">
                     ✦ Disponible ahora
                   </span>
-                  <motion.span
-                    className="text-7xl drop-shadow-sm"
-                    animate={{ y: [0, -14, 0], rotate: [0, -6, 6, 0] }}
-                    transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: i * 0.5 }}
-                  >
-                    {it.emoji}
-                  </motion.span>
-                  <span className="absolute bottom-4 right-4 text-[11px] tracking-luxe uppercase text-burgundy/40">
-                    foto / video real
-                  </span>
+                  <ProductVisual image={it.image} emoji={it.emoji} alt={it.name} />
                 </div>
                 <div className="p-7 flex flex-col gap-3 flex-1">
                   <span className="text-[11px] tracking-luxe uppercase text-crimson font-medium">

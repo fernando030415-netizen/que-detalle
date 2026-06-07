@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import Reveal from "./Reveal";
+import ProductVisual from "./ProductVisual";
 import type { Product } from "@/lib/products";
 
 const accentClass: Record<Product["accent"], string> = {
@@ -31,18 +32,9 @@ export default function ProductDetail({
           <div className="grid lg:grid-cols-2 gap-14 items-start">
             <Reveal>
               <div className={`relative aspect-square w-full rounded-[2.5rem] ${accentClass[product.accent]} flex items-center justify-center overflow-hidden shadow-elevated`}>
-                <motion.span
-                  className="text-[8rem] sm:text-[10rem] drop-shadow-sm"
-                  animate={{ y: [0, -16, 0], rotate: [0, -5, 5, 0] }}
-                  transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-                >
-                  {product.emoji}
-                </motion.span>
-                <span className="absolute bottom-6 right-6 text-[11px] tracking-luxe uppercase text-burgundy/40">
-                  foto / video real
-                </span>
+                <ProductVisual image={product.image} emoji={product.emoji} alt={product.name} emojiSize="text-[8rem] sm:text-[10rem]" />
                 <motion.div
-                  className="absolute -top-10 -left-10 w-44 h-44 rounded-full bg-pearl/40 blur-3xl"
+                  className="absolute -top-10 -left-10 w-44 h-44 rounded-full bg-pearl/40 blur-3xl pointer-events-none"
                   animate={{ scale: [1, 1.15, 1] }}
                   transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
                 />
@@ -153,8 +145,8 @@ export default function ProductDetail({
                       transition={{ type: "spring", stiffness: 280, damping: 22 }}
                       className="h-full flex flex-col bg-pearl rounded-3xl overflow-hidden shadow-soft hover:shadow-elevated transition-elevate border border-white/60"
                     >
-                      <div className={`aspect-[4/5] w-full ${p.accent === "blush" ? "bg-blush" : "bg-champagne"} flex items-center justify-center`}>
-                        <span className="text-6xl">{p.emoji}</span>
+                      <div className={`relative aspect-[4/5] w-full ${p.accent === "blush" ? "bg-blush" : "bg-champagne"} flex items-center justify-center overflow-hidden`}>
+                        <ProductVisual image={p.image} emoji={p.emoji} alt={p.name} emojiSize="text-6xl" />
                       </div>
                       <div className="p-6 flex flex-col gap-2 flex-1">
                         <h3 className="font-display text-xl text-burgundy">{p.name}</h3>

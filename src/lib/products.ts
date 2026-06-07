@@ -11,6 +11,15 @@ export type Product = {
   category: "Kits experienciales" | "Joyería" | "Alto valor";
   /** true = disponible para comprar ya; false = "Próximamente" (genera expectativa sin comprometer inventario) */
   launch: boolean;
+  /**
+   * Ruta de la foto principal del producto, relativa a /public.
+   * Ejemplo: "/productos/kit-complicidad/principal.jpg"
+   * Si está vacío o el archivo no existe, la tienda muestra el emoji animado como respaldo —
+   * así puedes ir agregando fotos de a poco sin romper nada.
+   */
+  image?: string;
+  /** Fotos adicionales para la galería de la página de detalle (opcional). */
+  gallery?: string[];
 };
 
 export const products: Product[] = [
@@ -32,6 +41,12 @@ export const products: Product[] = [
     accent: "blush",
     category: "Kits experienciales",
     launch: true,
+    image: "/productos/kit-complicidad/principal.jpg",
+    gallery: [
+      "/productos/kit-complicidad/principal.jpg",
+      "/productos/kit-complicidad/detalle-1.jpg",
+      "/productos/kit-complicidad/detalle-2.jpg",
+    ],
   },
   {
     slug: "duo-coordenadas",
@@ -51,6 +66,12 @@ export const products: Product[] = [
     accent: "champagne",
     category: "Joyería",
     launch: true,
+    image: "/productos/duo-coordenadas/principal.jpg",
+    gallery: [
+      "/productos/duo-coordenadas/principal.jpg",
+      "/productos/duo-coordenadas/detalle-1.jpg",
+      "/productos/duo-coordenadas/detalle-2.jpg",
+    ],
   },
   {
     slug: "caja-origen",
@@ -70,6 +91,12 @@ export const products: Product[] = [
     accent: "blush",
     category: "Alto valor",
     launch: true,
+    image: "/productos/caja-origen/principal.jpg",
+    gallery: [
+      "/productos/caja-origen/principal.jpg",
+      "/productos/caja-origen/detalle-1.jpg",
+      "/productos/caja-origen/detalle-2.jpg",
+    ],
   },
   {
     slug: "ritual-de-la-carta",
