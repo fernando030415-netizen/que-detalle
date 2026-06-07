@@ -115,14 +115,14 @@ export default function Ecosystem() {
 
             {/* Chips flotantes */}
             <motion.span
-              className="absolute -left-4 top-10 bg-gold text-burgundy text-xs font-medium rounded-full px-4 py-2 shadow-glow-gold"
+              className="hidden sm:inline-flex absolute -left-4 top-10 bg-gold text-burgundy text-xs font-medium rounded-full px-4 py-2 shadow-glow-gold"
               animate={{ y: [0, -10, 0] }}
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
             >
               +120 puntos ✨
             </motion.span>
             <motion.span
-              className="absolute -right-2 bottom-16 bg-crimson text-pearl text-xs font-medium rounded-full px-4 py-2 shadow-glow-crimson"
+              className="hidden sm:inline-flex absolute -right-2 bottom-16 bg-crimson text-pearl text-xs font-medium rounded-full px-4 py-2 shadow-glow-crimson"
               animate={{ y: [0, 10, 0] }}
               transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
             >
