@@ -3,25 +3,36 @@
 import { useRef } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import Magnetic from "./Magnetic";
+import ProductVisual from "./ProductVisual";
+import { launchProducts } from "@/lib/products";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-// Pequeños elementos flotantes que le dan vida y calidez al hero —
-// como confeti emocional, sutil pero juguetón.
-const floaters = [
-  { symbol: "♡", top: "18%", left: "12%", size: "text-3xl", color: "text-crimson/30", duration: 7 },
-  { symbol: "✦", top: "28%", left: "82%", size: "text-2xl", color: "text-gold/50", duration: 5.5 },
-  { symbol: "♡", top: "68%", left: "8%", size: "text-2xl", color: "text-blush", duration: 6.5 },
-  { symbol: "✦", top: "76%", left: "88%", size: "text-3xl", color: "text-crimson/20", duration: 8 },
-  { symbol: "♡", top: "12%", left: "70%", size: "text-xl", color: "text-gold/40", duration: 6 },
+// Tres piezas del catálogo real, presentadas como un collage editorial —
+// no como "tarjetas de producto", sino como recortes de una revista de lujo.
+const collage = [
+  { ...launchProducts[0], rotate: -7, top: "4%", left: "8%", w: "w-44 sm:w-56" },
+  { ...launchProducts[4], rotate: 5, top: "30%", left: "44%", w: "w-36 sm:w-48" },
+  { ...launchProducts[3], rotate: -4, top: "60%", left: "6%", w: "w-32 sm:w-44" },
 ];
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
   const mx = useMotionValue(0.5);
   const my = useMotionValue(0.5);
-  const sx = useSpring(mx, { stiffness: 60, damping: 20, mass: 0.6 });
-  const sy = useSpring(my, { stiffness: 60, damping: 20, mass: 0.6 });
+  const sx = useSpring(mx, { stiffness: 50, damping: 22, mass: 0.6 });
+  const sy = useSpring(my, { stiffness: 50, damping: 22, mass: 0.6 });
+  const px1 = useTransform(sx, [0, 1], ["-2.5%", "2.5%"]);
+  const py1 = useTransform(sy, [0, 1], ["-2.5%", "2.5%"]);
+  const px2 = useTransform(sx, [0, 1], ["3%", "-3%"]);
+  const py2 = useTransform(sy, [0, 1], ["3%", "-3%"]);
+  const px3 = useTransform(sx, [0, 1], ["-1.5%", "1.5%"]);
+  const py3 = useTransform(sy, [0, 1], ["1.5%", "-1.5%"]);
+  const parallax = [
+    { x: px1, y: py1 },
+    { x: px2, y: py2 },
+    { x: px3, y: py3 },
+  ];
   const glowLeft = useTransform(sx, (v) => `${v * 100}%`);
   const glowTop = useTransform(sy, (v) => `${v * 100}%`);
 
@@ -34,137 +45,168 @@ export default function Hero() {
         mx.set((e.clientX - rect.left) / rect.width);
         my.set((e.clientY - rect.top) / rect.height);
       }}
-      className="relative h-screen min-h-[640px] w-full overflow-hidden bg-gradient-to-br from-blush via-pearl to-champagne"
+      className="relative min-h-screen w-full overflow-hidden bg-[linear-gradient(155deg,#2c0a18_0%,#5c1530_38%,#8b1e3f_72%,#3d0f1f_100%)]"
     >
-      {/* Glow cálido de fondo — "respira" lentamente */}
+      {/* Textura de grano + resplandor dorado que sigue al cursor */}
       <motion.div
-        className="absolute inset-0 bg-[radial-gradient(circle_at_25%_25%,rgba(215,38,56,0.10),transparent_50%),radial-gradient(circle_at_80%_70%,rgba(212,175,55,0.14),transparent_55%)]"
-        animate={{
-          backgroundPosition: ["0% 0%, 0% 0%", "8% 6%, -6% -8%", "0% 0%, 0% 0%"],
-        }}
-        transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
-        style={{ backgroundSize: "140% 140%, 140% 140%" }}
-      />
-
-      {/* Resplandor que sigue al cursor — efecto "spotlight" sutil */}
-      <motion.div
-        className="absolute w-[36rem] h-[36rem] rounded-full pointer-events-none mix-blend-soft-light hidden sm:block"
+        className="absolute w-[44rem] h-[44rem] rounded-full pointer-events-none mix-blend-soft-light hidden sm:block"
         style={{
           left: glowLeft,
           top: glowTop,
           x: "-50%",
           y: "-50%",
           background:
-            "radial-gradient(circle, rgba(215,38,56,0.18) 0%, rgba(212,175,55,0.10) 45%, transparent 72%)",
+            "radial-gradient(circle, rgba(212,175,55,0.22) 0%, rgba(215,38,56,0.10) 45%, transparent 72%)",
         }}
       />
+      <div className="absolute inset-0 opacity-[0.05] mix-blend-overlay [background-image:radial-gradient(rgba(255,255,255,0.6)_1px,transparent_1px)] [background-size:3px_3px]" />
 
-      {/* Elementos flotantes animados */}
-      {floaters.map((f, i) => (
-        <motion.span
-          key={i}
-          className={`absolute select-none pointer-events-none font-display ${f.size} ${f.color}`}
-          style={{ top: f.top, left: f.left }}
-          animate={{ y: [0, -22, 0], rotate: [0, 8, 0], opacity: [0.5, 1, 0.5] }}
-          transition={{ duration: f.duration, repeat: Infinity, ease: "easeInOut", delay: i * 0.4 }}
-        >
-          {f.symbol}
-        </motion.span>
-      ))}
+      {/* Etiqueta vertical estilo editorial — rompe la simetría */}
+      <div className="hidden lg:flex absolute right-8 top-0 bottom-0 items-center z-10">
+        <span className="[writing-mode:vertical-rl] rotate-180 text-[11px] tracking-[0.35em] uppercase text-pearl/40 font-medium">
+          Edición 2026 · Hecho a mano en Colombia
+        </span>
+      </div>
 
-      <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-6">
-        <motion.p
-          className="font-body text-[12px] sm:text-xs tracking-luxe uppercase text-crimson font-medium mb-6 bg-pearl/50 backdrop-blur-md border border-white/50 rounded-full px-5 py-2 shadow-floating"
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2, ease }}
-        >
-          ✦ Kits experienciales · Joyería · Momentos para recordar ✦
-        </motion.p>
-
-        <h1 className="font-display text-burgundy text-5xl sm:text-7xl lg:text-[5.75rem] leading-[1.08] tracking-tight max-w-4xl [text-shadow:0_2px_24px_rgba(139,30,63,0.10)]">
-          <motion.span
-            className="block"
-            initial={{ opacity: 0, y: 28 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.4, ease }}
+      <div className="relative z-10 max-w-7xl mx-auto min-h-screen px-6 sm:px-10 lg:px-16 grid lg:grid-cols-[1.05fr_0.95fr] items-center gap-10 pt-28 pb-20 lg:pt-24 lg:pb-24">
+        {/* Columna del mensaje — anclada a la izquierda, sin centrar nada */}
+        <div className="max-w-xl">
+          <motion.p
+            initial={{ opacity: 0, x: -16 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7, delay: 0.15, ease }}
+            className="font-body text-[11px] tracking-[0.3em] uppercase text-gold/90 font-medium mb-7 flex items-center gap-3"
           >
-            No es un regalo.
-          </motion.span>
-          <motion.span
-            className="block"
-            initial={{ opacity: 0, y: 28 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.6, ease }}
-          >
-            Es{" "}
-            <span className="italic text-crimson relative inline-block">
-              complicidad
-              <motion.svg
-                className="absolute -bottom-2 left-0 w-full"
-                height="10"
-                viewBox="0 0 200 10"
-                initial={{ pathLength: 0, opacity: 0 }}
-                animate={{ pathLength: 1, opacity: 1 }}
-                transition={{ duration: 1, delay: 1.2, ease }}
-              >
-                <motion.path
-                  d="M2 7 Q 100 -2 198 7"
-                  fill="none"
-                  stroke="#D4AF37"
-                  strokeWidth="3"
-                  strokeLinecap="round"
+            <span className="h-px w-10 bg-gold/60" />
+            Para quienes ya lo tienen casi todo
+          </motion.p>
+
+          <h1 className="font-display text-pearl tracking-tight [text-wrap:balance]">
+            <motion.span
+              className="block text-2xl sm:text-3xl text-pearl/60 italic font-light leading-tight"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.3, ease }}
+            >
+              Olvida lo que crees que es
+            </motion.span>
+            <motion.span
+              className="block text-6xl sm:text-7xl lg:text-8xl leading-[1.02] my-2"
+              initial={{ opacity: 0, y: 28 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, delay: 0.45, ease }}
+            >
+              un{" "}
+              <span className="relative inline-block text-gold">
+                regalo
+                <motion.span
+                  aria-hidden
+                  className="absolute -inset-x-2 -inset-y-1 -z-10 rounded-full bg-crimson/25 blur-2xl"
+                  animate={{ opacity: [0.4, 0.8, 0.4], scale: [0.95, 1.05, 0.95] }}
+                  transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
                 />
-              </motion.svg>
-            </span>{" "}
-            que se queda.
-          </motion.span>
-        </h1>
-
-        <motion.p
-          className="mt-8 max-w-xl text-burgundy/70 font-body text-base sm:text-lg leading-relaxed"
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.9, ease }}
-        >
-          Creamos experiencias sensoriales para parejas — pequeños rituales,
-          joyería con significado y sorpresas que convierten lo cotidiano
-          en algo que se queda en el corazón.
-        </motion.p>
-
-        <motion.div
-          className="mt-10 flex flex-col sm:flex-row items-center gap-4"
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1.1, ease }}
-        >
-          <Magnetic>
-            <motion.a
-              href="#colecciones"
-              whileHover={{ scale: 1.045, y: -2 }}
-              whileTap={{ scale: 0.97 }}
-              transition={{ type: "spring", stiffness: 400, damping: 22 }}
-              className="inline-block font-body text-sm font-medium bg-crimson text-pearl rounded-full px-8 py-4 shadow-glow-crimson hover:bg-burgundy transition-colors transition-elevate"
+              </span>
+              .
+            </motion.span>
+            <motion.span
+              className="block text-3xl sm:text-4xl lg:text-5xl text-pearl/85 font-light italic leading-snug"
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, delay: 0.6, ease }}
             >
-              🎁 Descubre tu kit perfecto
-            </motion.a>
-          </Magnetic>
-          <Magnetic>
-            <motion.a
+              Esto se siente, se recuerda
+              <br />y se vuelve parte de la historia.
+            </motion.span>
+          </h1>
+
+          <motion.p
+            className="mt-8 text-pearl/55 font-body text-base sm:text-[1.05rem] leading-relaxed border-l-2 border-gold/40 pl-5"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.85, ease }}
+          >
+            Anchetas, flores y kits curados a mano para parejas que prefieren
+            vivir momentos a acumular cosas — entregados con la misma intención
+            con la que tú elegiste a esa persona.
+          </motion.p>
+
+          <motion.div
+            className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 1.05, ease }}
+          >
+            <Magnetic>
+              <motion.a
+                href="#colecciones"
+                whileHover={{ scale: 1.04, y: -2 }}
+                whileTap={{ scale: 0.97 }}
+                transition={{ type: "spring", stiffness: 400, damping: 22 }}
+                className="inline-flex items-center gap-2 font-body text-sm font-medium bg-gold text-burgundy rounded-full pl-6 pr-2 py-2 shadow-glow-gold hover:bg-pearl transition-colors"
+              >
+                Explorar la colección
+                <span className="grid place-items-center w-9 h-9 rounded-full bg-burgundy text-pearl text-base">
+                  →
+                </span>
+              </motion.a>
+            </Magnetic>
+            <a
               href="#parejas"
-              whileHover={{ scale: 1.045, y: -2 }}
-              whileTap={{ scale: 0.97 }}
-              transition={{ type: "spring", stiffness: 400, damping: 22 }}
-              className="inline-block font-body text-sm font-medium text-burgundy bg-pearl/60 backdrop-blur-md border border-white/60 rounded-full px-8 py-4 shadow-floating hover:bg-pearl transition-colors transition-elevate"
+              className="group inline-flex items-center gap-2 font-body text-sm text-pearl/70 hover:text-pearl transition-colors"
             >
-              Ver historias reales
-            </motion.a>
-          </Magnetic>
-        </motion.div>
+              <span className="border-b border-pearl/30 group-hover:border-gold pb-0.5 transition-colors">
+                Ver parejas reales contando su historia
+              </span>
+              <span className="transition-transform group-hover:translate-x-1">↗</span>
+            </a>
+          </motion.div>
+        </div>
+
+        {/* Columna visual — collage editorial asimétrico, no una galería estándar */}
+        <div className="relative h-[420px] sm:h-[520px] lg:h-[600px] hidden md:block">
+          {collage.map((item, i) => (
+            <motion.div
+              key={item.slug}
+              className={`absolute ${item.w} aspect-[4/5] rounded-2xl overflow-hidden shadow-floating border border-pearl/15 ${
+                item.accent === "blush" ? "bg-blush" : "bg-champagne"
+              }`}
+              style={{ top: item.top, left: item.left, x: parallax[i].x, y: parallax[i].y }}
+              initial={{ opacity: 0, y: 40, rotate: 0, scale: 0.92 }}
+              animate={{ opacity: 1, y: 0, rotate: item.rotate, scale: 1 }}
+              transition={{ duration: 0.9, delay: 0.5 + i * 0.18, ease }}
+              whileHover={{ rotate: 0, scale: 1.04, zIndex: 20 }}
+            >
+              <div className="relative w-full h-full">
+                <ProductVisual image={item.image} emoji={item.emoji} alt={item.name} emojiSize="text-5xl" />
+              </div>
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-burgundy/70 via-burgundy/10 to-transparent p-4">
+                <p className="text-pearl text-[11px] tracking-[0.2em] uppercase font-medium">{item.tag}</p>
+                <p className="text-pearl/80 text-sm font-display italic">{item.name}</p>
+              </div>
+            </motion.div>
+          ))}
+
+          {/* Sello dorado flotante — firma de marca, no un botón ni una métrica */}
+          <motion.div
+            className="absolute bottom-2 right-2 sm:right-6 grid place-items-center w-28 h-28 rounded-full border border-gold/40 text-center"
+            initial={{ opacity: 0, scale: 0.8, rotate: -12 }}
+            animate={{ opacity: 1, scale: 1, rotate: 0 }}
+            transition={{ duration: 1, delay: 1.1, ease }}
+          >
+            <motion.div
+              className="absolute inset-0 rounded-full border border-gold/20"
+              animate={{ scale: [1, 1.12, 1], opacity: [0.5, 0.15, 0.5] }}
+              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+            />
+            <span className="font-display italic text-gold text-sm leading-tight px-3">
+              Curado<br />a mano
+            </span>
+          </motion.div>
+        </div>
       </div>
 
       <motion.div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 text-burgundy/50 text-[11px] tracking-luxe uppercase"
+        className="absolute bottom-7 left-6 sm:left-10 lg:left-16 z-10 text-pearl/40 text-[11px] tracking-luxe uppercase flex items-center gap-3"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1, delay: 1.4 }}
@@ -174,8 +216,9 @@ export default function Hero() {
           transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
           className="inline-block"
         >
-          ↓ Descubre la experiencia
+          ↓
         </motion.span>
+        Desplázate para descubrir el ecosistema completo
       </motion.div>
     </section>
   );

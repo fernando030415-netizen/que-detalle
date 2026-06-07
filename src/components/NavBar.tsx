@@ -19,8 +19,10 @@ export default function NavBar() {
       initial={{ y: -24, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-      className={`fixed top-0 left-0 right-0 z-30 px-6 sm:px-10 py-4 flex items-center justify-between text-burgundy transition-all duration-500 ${
-        scrolled ? "bg-pearl/70 backdrop-blur-2xl backdrop-saturate-150 shadow-soft border-b border-white/40" : "bg-transparent"
+      className={`fixed top-0 left-0 right-0 z-30 px-6 sm:px-10 py-4 flex items-center justify-between transition-all duration-500 ${
+        scrolled
+          ? "bg-pearl/70 backdrop-blur-2xl backdrop-saturate-150 shadow-soft border-b border-white/40 text-burgundy"
+          : "bg-transparent text-pearl"
       }`}
     >
       <a href="/" className="font-display text-2xl tracking-wide flex items-center gap-1.5">
@@ -45,7 +47,11 @@ export default function NavBar() {
           href="#colecciones"
           whileHover={{ scale: 1.04, y: -1 }}
           whileTap={{ scale: 0.97 }}
-          className="inline-block text-[13px] font-medium tracking-wide bg-burgundy text-pearl rounded-full px-6 py-2.5 hover:bg-crimson transition-colors shadow-floating"
+          className={`inline-block text-[13px] font-medium tracking-wide rounded-full px-6 py-2.5 transition-colors shadow-floating ${
+            scrolled
+              ? "bg-burgundy text-pearl hover:bg-crimson"
+              : "bg-gold text-burgundy hover:bg-pearl"
+          }`}
         >
           Regalar ahora
         </motion.a>
