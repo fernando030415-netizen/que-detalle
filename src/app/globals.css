@@ -1,26 +1,28 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Paleta Qué Detalle — Opción A: marfil cálido + dorado + carbón suave
+   (mantiene el lujo y el dorado de marca, pero cambia el negro por un
+   tono cálido y cercano, más coherente con una marca emocional/sensorial) */
+@theme {
+  --color-cream: #faf3e8;       /* marfil cálido — fondo principal */
+  --color-ivory: #fffdfa;       /* casi blanco, para tarjetas/superficies */
+  --color-ink: #2b2722;         /* carbón cálido — texto, NO negro puro */
+  --color-gold: #d4af37;        /* dorado de marca */
+  --color-gold-soft: #e8d39c;   /* dorado claro — hover / acentos suaves */
+  --color-line: #e9ddc9;        /* líneas y separadores sutiles */
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Letter-spacing utilitario para el tono editorial/lujo */
+.tracking-luxe {
+  letter-spacing: 0.22em;
 }
