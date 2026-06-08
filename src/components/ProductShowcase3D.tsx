@@ -39,9 +39,21 @@ const SHOWCASE = [
     bg: "#f0dcb8",
     panel: "#f5e8d2",
   },
+  {
+    src: "/productos/abrazo-de-peluche/principal.png",
+    name: "Abrazo de Peluche",
+    bg: "#e8a8c0",
+    panel: "#f0c2d4",
+  },
+  {
+    src: "/productos/cumpleanos-de-lujo/principal.png",
+    name: "Cumpleaños de Lujo",
+    bg: "#d4af37",
+    panel: "#e3c869",
+  },
 ];
 
-type Role = "center" | "left" | "right" | "back";
+type Role = "center" | "left" | "right" | "back" | "hidden";
 
 const ease = "cubic-bezier(0.4, 0, 0.2, 1)";
 
@@ -74,17 +86,19 @@ export default function ProductShowcase3D() {
   const navigate = (dir: "next" | "prev") => {
     if (isAnimating) return;
     setIsAnimating(true);
-    setActiveIndex((prev) => (dir === "next" ? (prev + 1) % 4 : (prev + 3) % 4));
+    const len = SHOWCASE.length;
+    setActiveIndex((prev) => (dir === "next" ? (prev + 1) % len : (prev + len - 1) % len));
     lockTimer.current = setTimeout(() => setIsAnimating(false), 650);
   };
 
+  const len = SHOWCASE.length;
   const center = activeIndex;
-  const left = (activeIndex + 3) % 4;
-  const right = (activeIndex + 1) % 4;
-  const back = (activeIndex + 2) % 4;
+  const left = (activeIndex + len - 1) % len;
+  const right = (activeIndex + 1) % len;
+  const back = (activeIndex + 2) % len;
 
   const roleOf = (i: number): Role =>
-    i === center ? "center" : i === left ? "left" : i === right ? "right" : "back";
+    i === center ? "center" : i === left ? "left" : i === right ? "right" : i === back ? "back" : "hidden";
 
   const styleForRole = (role: Role): React.CSSProperties => {
     const base: React.CSSProperties = {
@@ -137,6 +151,18 @@ export default function ProductShowcase3D() {
           filter: "blur(4px)",
           opacity: 1,
           zIndex: 5,
+        };
+      case "hidden":
+        return {
+          ...base,
+          left: "50%",
+          bottom: isMobile ? "32%" : "12%",
+          height: isMobile ? "13%" : "22%",
+          transform: "translateX(-50%) scale(0.9)",
+          filter: "blur(6px)",
+          opacity: 0,
+          zIndex: 1,
+          pointerEvents: "none",
         };
     }
   };
