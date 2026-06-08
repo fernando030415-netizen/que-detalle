@@ -25,7 +25,21 @@ const loop = [...badges, ...badges];
 
 export default function Ecosystem() {
   return (
-    <section id="ecosistema" className="relative bg-champagne py-24 px-4 sm:px-6">
+    <section id="ecosistema" className="relative bg-champagne py-24 px-4 sm:px-6 overflow-hidden">
+      {/* Resplandores de color — le dan profundidad y calidez "premium" al lienzo */}
+      <motion.div
+        aria-hidden
+        className="absolute -top-32 left-[8%] w-[26rem] h-[26rem] rounded-full bg-crimson/25 blur-[140px] pointer-events-none"
+        animate={{ opacity: [0.4, 0.7, 0.4] }}
+        transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <motion.div
+        aria-hidden
+        className="absolute -bottom-24 right-[6%] w-[24rem] h-[24rem] rounded-full bg-gold/25 blur-[140px] pointer-events-none"
+        animate={{ opacity: [0.35, 0.65, 0.35] }}
+        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 1.5 }}
+      />
+
       {/* Lienzo principal — video de fondo + contenido editorial */}
       <div className="relative w-full max-w-[1400px] mx-auto rounded-[48px] bg-white border border-burgundy/[0.06] shadow-[0_40px_100px_-20px_rgba(139,30,63,0.12)] overflow-hidden h-[600px] flex flex-col">
         {/* Capa de video, como textura ambiental */}
@@ -38,9 +52,65 @@ export default function Ecosystem() {
             className="w-full h-full object-cover scale-105 transition-transform duration-1000"
             src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260505_101331_74f9b798-3f00-4e86-8a01-377aa16ffeaa.mp4"
           />
-          {/* Velo cálido para que el texto respire sobre el video */}
-          <div className="absolute inset-0 bg-gradient-to-t from-white via-white/70 to-white/10" />
+          {/* Velo cálido, ahora teñido de burgundy/dorado para más carácter de marca */}
+          <div className="absolute inset-0 bg-gradient-to-t from-white via-white/65 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-br from-crimson/10 via-transparent to-gold/10 mix-blend-multiply" />
+          {/* Textura de cuadrícula sutil — guiño "tech" */}
+          <div
+            className="absolute inset-0 opacity-[0.05]"
+            style={{
+              backgroundImage:
+                "linear-gradient(to right, #8b1e3f 1px, transparent 1px), linear-gradient(to bottom, #8b1e3f 1px, transparent 1px)",
+              backgroundSize: "64px 64px",
+            }}
+          />
         </div>
+
+        {/* Insignia "en vivo" — sensación de producto activo y conectado */}
+        <motion.div
+          initial={{ opacity: 0, y: -10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.15 }}
+          className="absolute top-8 right-8 md:top-10 md:right-12 z-20 flex items-center gap-2 bg-white/80 backdrop-blur-xl border border-burgundy/[0.07] rounded-full pl-2.5 pr-4 py-2 shadow-sm"
+        >
+          <span className="relative flex h-2 w-2">
+            <motion.span
+              animate={{ scale: [1, 2.2], opacity: [0.6, 0] }}
+              transition={{ duration: 1.8, repeat: Infinity, ease: "easeOut" }}
+              className="absolute inline-flex h-full w-full rounded-full bg-crimson"
+            />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-crimson" />
+          </span>
+          <span className="text-[11px] font-semibold tracking-wide text-burgundy/70">
+            Sincronizando parejas en tiempo real
+          </span>
+        </motion.div>
+
+        {/* Chips de estadísticas flotantes — el lado "premium / data-driven" */}
+        <motion.div
+          initial={{ opacity: 0, x: 16 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7, delay: 0.35 }}
+          className="hidden lg:flex flex-col gap-3 absolute right-12 top-28 z-20"
+        >
+          {[
+            { value: "+12.4K", label: "retos completados", accent: "text-crimson" },
+            { value: "98%", label: "se sienten más cerca", accent: "text-gold" },
+            { value: "24/7", label: "momentos por descubrir", accent: "text-burgundy" },
+          ].map((stat, i) => (
+            <motion.div
+              key={stat.label}
+              animate={{ y: [0, -8, 0] }}
+              transition={{ duration: 5 + i, repeat: Infinity, ease: "easeInOut", delay: i * 0.6 }}
+              className="bg-white/75 backdrop-blur-xl border border-burgundy/[0.07] rounded-2xl px-4 py-3 shadow-[0_18px_40px_-16px_rgba(139,30,63,0.18)] min-w-[168px]"
+            >
+              <p className={`font-display text-xl leading-none mb-1 ${stat.accent}`}>{stat.value}</p>
+              <p className="text-[11px] text-burgundy/45 font-medium">{stat.label}</p>
+            </motion.div>
+          ))}
+        </motion.div>
 
         {/* Contenido — encabezado editorial */}
         <div className="relative z-20 flex-1 px-8 md:px-16 pt-12 md:pt-16 flex flex-col items-start">
@@ -59,7 +129,10 @@ export default function Ecosystem() {
             >
               El comienzo de
               <br />
-              una nueva forma de amar
+              una nueva forma de{" "}
+              <span className="bg-gradient-to-r from-crimson via-burgundy to-gold bg-clip-text text-transparent">
+                amar
+              </span>
             </h2>
             <p className="font-body text-[14px] md:text-[15px] text-burgundy/55 max-w-md leading-relaxed mb-8">
               Diseñamos retos, conversaciones y recompensas reales que

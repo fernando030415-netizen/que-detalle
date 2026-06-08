@@ -5,6 +5,7 @@ import Occasions from "@/components/Occasions";
 import FeaturedKit from "@/components/FeaturedKit";
 import ProductShowcase3D from "@/components/ProductShowcase3D";
 import Ecosystem from "@/components/Ecosystem";
+import CoupleToolkit from "@/components/CoupleToolkit";
 import RaffleBanner from "@/components/RaffleBanner";
 import RealCouples from "@/components/RealCouples";
 import Footer from "@/components/Footer";
@@ -17,6 +18,7 @@ export default function Home() {
       <ProductShowcase3D />
       <Marquee />
       <Ecosystem />
+      <CoupleToolkit />
       <Occasions />
       <FeaturedKit />
       <RaffleBanner />
