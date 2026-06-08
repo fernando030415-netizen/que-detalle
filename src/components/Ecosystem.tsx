@@ -36,10 +36,10 @@ export default function Ecosystem() {
               className="font-display leading-[1.05] mb-8 text-burgundy"
               style={{ fontSize: "clamp(38px, 5.4vw, 60px)" }}
             >
-              Quererse bien
+              Una forma más{" "}
+              <span className="italic font-black text-crimson">linda</span>
               <br />
-              también{" "}
-              <span className="italic font-black text-crimson">se aprende</span>.
+              de quererse.
             </h2>
             <p className="text-[16px] sm:text-[17px] font-medium text-burgundy/80 leading-relaxed mb-9 max-w-sm">
               Retos, conversaciones y recompensas reales que convierten los
@@ -58,73 +58,122 @@ export default function Ecosystem() {
           </div>
         </Reveal>
 
-        {/* Pieza visual protagonista — tarjeta flotante de progreso */}
+        {/* Pieza visual protagonista — un teléfono con la app "viva" adentro */}
         <Reveal delay={0.15}>
-          <div className="relative mx-auto w-full max-w-[340px]">
+          <div className="relative mx-auto w-full max-w-[300px]">
+            {/* Marco de teléfono */}
             <motion.div
-              animate={{ y: [0, -16, 0] }}
+              animate={{ y: [0, -14, 0] }}
               transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-              className="relative rounded-[2rem] bg-pearl shadow-[0_40px_100px_-20px_rgba(124,28,56,0.35)] px-7 py-8 border border-white/60"
+              className="relative rounded-[2.6rem] bg-burgundy shadow-[0_50px_110px_-24px_rgba(124,28,56,0.45)] p-[10px] border border-white/10"
             >
-              <div className="flex items-center gap-3 mb-7">
-                <div className="w-11 h-11 rounded-full bg-gradient-to-br from-gold to-crimson flex items-center justify-center text-pearl font-display text-sm shrink-0">
-                  VM
-                </div>
-                <div className="min-w-0">
-                  <p className="font-display italic font-bold text-lg text-burgundy truncate">
-                    Valentina &amp; Mateo
-                  </p>
-                  <p
-                    className="text-[11px] text-burgundy/60 font-bold uppercase tracking-[0.18em]"
-                    style={{ fontFamily: "var(--font-poster), monospace" }}
-                  >
-                    8 semanas conectados
-                  </p>
-                </div>
-              </div>
+              {/* Notch */}
+              <div className="absolute top-[10px] left-1/2 -translate-x-1/2 w-24 h-5 bg-burgundy rounded-b-2xl z-20" />
 
-              <div className="mb-7">
-                <div className="flex items-center justify-between mb-2">
-                  <span
-                    className="text-[11px] tracking-[0.25em] uppercase text-burgundy/55 font-bold"
-                    style={{ fontFamily: "var(--font-poster), monospace" }}
-                  >
-                    Progreso
-                  </span>
-                  <span
-                    className="text-[15px] text-crimson font-black"
-                    style={{ fontFamily: "var(--font-poster), monospace" }}
-                  >
-                    62%
+              <div className="relative rounded-[2.1rem] bg-pearl overflow-hidden" style={{ aspectRatio: "9 / 19" }}>
+                {/* Barra de estado */}
+                <div className="flex items-center justify-between px-6 pt-3 pb-1 text-[10px] font-bold text-burgundy/70">
+                  <span>9:41</span>
+                  <span className="flex items-center gap-1">
+                    <span className="w-3 h-2 rounded-[2px] border border-burgundy/40" />
                   </span>
                 </div>
-                <div className="h-2 w-full bg-burgundy/8 rounded-full overflow-hidden">
-                  <motion.div
-                    className="h-full bg-gradient-to-r from-gold to-crimson rounded-full"
-                    initial={{ width: "0%" }}
-                    whileInView={{ width: "62%" }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.3, duration: 1.2, ease: "easeOut" }}
+
+                {/* Encabezado de la app */}
+                <div className="flex items-center gap-2.5 px-5 pt-2 pb-4">
+                  <div className="w-8 h-8 rounded-full bg-gradient-to-br from-gold to-crimson flex items-center justify-center text-pearl font-display text-[11px] shrink-0">
+                    VM
+                  </div>
+                  <div className="min-w-0">
+                    <p className="font-display italic font-bold text-[13px] text-burgundy truncate leading-tight">
+                      Valentina &amp; Mateo
+                    </p>
+                    <p className="text-[9px] text-burgundy/50 font-bold uppercase tracking-[0.15em]">
+                      Nivel 2 · 620 XP
+                    </p>
+                  </div>
+                  <motion.span
+                    animate={{ scale: [1, 1.15, 1] }}
+                    transition={{ duration: 2, repeat: Infinity }}
+                    className="ml-auto w-2 h-2 rounded-full bg-crimson shrink-0"
                   />
                 </div>
-              </div>
 
-              <div className="space-y-3">
-                {[
-                  { emoji: "💬", label: "Reto de la semana", sub: "Cuéntense algo que nunca se han dicho" },
-                  { emoji: "🎁", label: "Próxima recompensa", sub: "Cena para dos — a 380 puntos" },
-                ].map((row) => (
-                  <div
-                    key={row.label}
-                    className="flex items-center gap-3 rounded-2xl bg-burgundy/[0.035] px-4 py-3"
+                {/* "Pantalla" de chat — el corazón interactivo */}
+                <div className="px-4 space-y-2 mb-3">
+                  <motion.div
+                    initial={{ opacity: 0, x: -8 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.2, duration: 0.5 }}
+                    className="max-w-[78%] rounded-2xl rounded-bl-md bg-burgundy/[0.05] px-3.5 py-2.5"
                   >
-                    <span className="text-xl shrink-0">{row.emoji}</span>
-                    <div className="min-w-0">
-                      <p className="text-[13px] font-bold text-burgundy">{row.label}</p>
-                      <p className="text-[12px] text-burgundy/55 font-medium truncate">{row.sub}</p>
-                    </div>
+                    <p className="text-[11px] text-burgundy/75 leading-snug">
+                      Reto de hoy: cuéntale a tu pareja algo que admiras de ella 💛
+                    </p>
+                  </motion.div>
+                  <motion.div
+                    initial={{ opacity: 0, x: 8 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.55, duration: 0.5 }}
+                    className="max-w-[72%] ml-auto rounded-2xl rounded-br-md bg-gradient-to-br from-gold to-crimson px-3.5 py-2.5"
+                  >
+                    <p className="text-[11px] text-pearl leading-snug font-medium">
+                      Hecho ✓ ganamos +30 XP juntos
+                    </p>
+                  </motion.div>
+                  <motion.div
+                    animate={{ opacity: [0.3, 1, 0.3] }}
+                    transition={{ duration: 1.6, repeat: Infinity }}
+                    className="flex items-center gap-1 pl-1"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-burgundy/30" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-burgundy/30" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-burgundy/30" />
+                  </motion.div>
+                </div>
+
+                {/* Barra de progreso de nivel */}
+                <div className="px-5 mb-4">
+                  <div className="flex items-center justify-between mb-1.5">
+                    <span className="text-[9px] tracking-[0.2em] uppercase text-burgundy/45 font-bold">
+                      Progreso del nivel
+                    </span>
+                    <span className="text-[11px] text-crimson font-black">62%</span>
                   </div>
-                ))}
+                  <div className="h-1.5 w-full bg-burgundy/8 rounded-full overflow-hidden">
+                    <motion.div
+                      className="h-full bg-gradient-to-r from-gold to-crimson rounded-full"
+                      initial={{ width: "0%" }}
+                      whileInView={{ width: "62%" }}
+                      viewport={{ once: true }}
+                      transition={{ delay: 0.3, duration: 1.2, ease: "easeOut" }}
+                    />
+                  </div>
+                </div>
+
+                {/* Botón de acción flotante dentro de la app */}
+                <div className="px-5 pb-5">
+                  <motion.div
+                    whileHover={{ scale: 1.02 }}
+                    className="flex items-center justify-center gap-2 rounded-2xl bg-burgundy text-pearl text-[11px] font-bold uppercase tracking-[0.12em] py-3 shadow-[0_12px_28px_-8px_rgba(139,30,63,0.5)]"
+                  >
+                    🎁 Reclamar recompensa
+                  </motion.div>
+                </div>
+
+                {/* Barra de navegación inferior */}
+                <div className="flex items-center justify-around border-t border-burgundy/[0.06] px-4 py-3 mt-auto">
+                  {["💬", "🎯", "🏆", "👤"].map((icon, i) => (
+                    <span
+                      key={icon}
+                      className={`text-[15px] transition-opacity ${i === 0 ? "opacity-100" : "opacity-30"}`}
+                    >
+                      {icon}
+                    </span>
+                  ))}
+                </div>
               </div>
             </motion.div>
 
@@ -132,9 +181,19 @@ export default function Ecosystem() {
             <motion.div
               animate={{ y: [0, 12, 0], rotate: [0, 4, 0] }}
               transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-              className="absolute -top-6 right-2 sm:-right-10 w-20 h-20 rounded-2xl bg-gradient-to-br from-gold to-crimson shadow-[0_20px_50px_-12px_rgba(212,175,110,0.6)] flex items-center justify-center text-3xl"
+              className="absolute -top-5 right-0 sm:-right-10 w-16 h-16 rounded-2xl bg-gradient-to-br from-gold to-crimson shadow-[0_20px_50px_-12px_rgba(212,175,110,0.6)] flex items-center justify-center text-2xl z-30"
             >
               🏆
+            </motion.div>
+
+            {/* Burbuja de notificación flotante */}
+            <motion.div
+              animate={{ y: [0, -10, 0] }}
+              transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+              className="absolute bottom-10 -left-6 sm:-left-12 rounded-2xl bg-pearl shadow-[0_24px_60px_-16px_rgba(124,28,56,0.4)] border border-white/60 px-3.5 py-2.5 flex items-center gap-2 z-30"
+            >
+              <span className="text-base">✨</span>
+              <span className="text-[10px] font-bold text-burgundy whitespace-nowrap">Nuevo reto desbloqueado</span>
             </motion.div>
           </div>
         </Reveal>
