@@ -25,15 +25,28 @@ export default function NavBar() {
           : "bg-pearl/35 backdrop-blur-xl border-b border-white/20"
       }`}
     >
-      <a href="/" className="font-display text-2xl tracking-wide flex items-center gap-2">
+      <a href="/" className="flex items-center" aria-label="Qué Detalle">
+        {/* El isotipo cambia de tono según lo que tenga detrás: oscuro
+            (burgundy) sobre la barra clara una vez que se hace scroll,
+            e invertido a un tono claro cuando flota sobre el escaparate
+            de color — siempre en armonía con la paleta de la marca. */}
         <motion.img
           src="/brand/logo.png"
           alt="Qué Detalle"
-          className="h-8 w-8 sm:h-9 sm:w-9 object-contain"
+          className={`h-9 w-9 sm:h-10 sm:w-10 object-contain transition-[filter] duration-500 ${
+            scrolled ? "" : "invert brightness-[1.15]"
+          }`}
+          style={
+            scrolled
+              ? {
+                  filter:
+                    "invert(13%) sepia(54%) saturate(1822%) hue-rotate(322deg) brightness(92%) contrast(96%)",
+                }
+              : undefined
+          }
           animate={{ rotate: [0, -6, 6, 0] }}
           transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
         />
-        <span>Qué Detalle</span>
       </a>
       <nav className="hidden md:flex items-center gap-9 text-[13px] font-medium tracking-wide">
         <a href="#ecosistema" className="hover:text-crimson transition-colors">La app</a>
