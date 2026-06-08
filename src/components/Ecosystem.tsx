@@ -70,48 +70,77 @@ export default function Ecosystem() {
               {/* Notch */}
               <div className="absolute top-[10px] left-1/2 -translate-x-1/2 w-24 h-5 bg-burgundy rounded-b-2xl z-20" />
 
-              <div className="relative rounded-[2.1rem] bg-pearl overflow-hidden" style={{ aspectRatio: "9 / 19" }}>
-                {/* Barra de estado */}
-                <div className="flex items-center justify-between px-6 pt-3 pb-1 text-[10px] font-bold text-burgundy/70">
-                  <span>9:41</span>
-                  <span className="flex items-center gap-1">
-                    <span className="w-3 h-2 rounded-[2px] border border-burgundy/40" />
-                  </span>
+              <div
+                className="relative overflow-hidden flex flex-col"
+                style={{ aspectRatio: "9 / 19", background: "radial-gradient(120% 90% at 50% 0%, #3a1428 0%, #200a16 60%, #170711 100%)" }}
+              >
+                {/* Trazos sutiles de fondo, como el plano de referencia */}
+                <div aria-hidden className="absolute inset-0 opacity-[0.07] pointer-events-none">
+                  <div className="absolute -top-6 -right-10 w-40 h-40 rounded-full border border-pearl" />
+                  <div className="absolute top-24 -left-14 w-28 h-28 rounded-full border border-pearl" />
                 </div>
 
-                {/* Encabezado de la app */}
-                <div className="flex items-center gap-2.5 px-5 pt-2 pb-4">
-                  <div className="w-8 h-8 rounded-full bg-gradient-to-br from-gold to-crimson flex items-center justify-center text-pearl font-display text-[11px] shrink-0">
-                    VM
-                  </div>
-                  <div className="min-w-0">
-                    <p className="font-display italic font-bold text-[13px] text-burgundy truncate leading-tight">
-                      Valentina &amp; Mateo
-                    </p>
-                    <p className="text-[9px] text-burgundy/50 font-bold uppercase tracking-[0.15em]">
-                      Nivel 2 · 620 XP
-                    </p>
-                  </div>
+                {/* Barra superior — puntitos de menú + ajustes, como la referencia */}
+                <div className="relative flex items-center justify-between px-5 pt-5 pb-1">
+                  <span className="grid grid-cols-2 gap-[3px]">
+                    {Array.from({ length: 4 }).map((_, i) => (
+                      <span key={i} className="w-[3px] h-[3px] rounded-full bg-pearl/40" />
+                    ))}
+                  </span>
+                  <span className="text-[13px] text-pearl/40">⚙</span>
+                </div>
+
+                {/* Encabezado — pareja + mascota "Dr. Oso" */}
+                <div className="relative flex items-center gap-2 px-5 pt-2 pb-4">
+                  <span className="text-[11px] text-pearl/50 font-medium">Modo</span>
+                  <span className="text-[12px] text-pearl font-bold">Sensual</span>
                   <motion.span
                     animate={{ scale: [1, 1.15, 1] }}
                     transition={{ duration: 2, repeat: Infinity }}
-                    className="ml-auto w-2 h-2 rounded-full bg-crimson shrink-0"
+                    className="ml-auto w-1.5 h-1.5 rounded-full bg-crimson"
                   />
+                  <span className="text-[9px] text-pearl/35 font-bold uppercase tracking-[0.15em]">
+                    Nv. 2 · 620 XP
+                  </span>
                 </div>
 
-                {/* Selector de mazos — el juego tiene "modos" según lo que busca la pareja */}
-                <div className="flex items-center gap-1.5 px-4 mb-3 overflow-hidden">
+                {/* Tarjetas de personajes — "Dr. Oso" como mascota guía, al estilo de la referencia */}
+                <div className="relative px-5 mb-5 flex items-end gap-3" style={{ height: "108px" }}>
+                  <motion.div
+                    initial={{ opacity: 0, y: 10, rotate: -8 }}
+                    whileInView={{ opacity: 1, y: 0, rotate: -6 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.15, duration: 0.55, ease: "easeOut" }}
+                    className="relative flex-1 h-full rounded-[1.3rem] bg-gradient-to-br from-[#3aa6a0] to-[#1f6e6a] flex flex-col justify-between px-3.5 py-3 shadow-[0_16px_34px_-12px_rgba(58,166,160,0.5)]"
+                  >
+                    <span className="text-2xl leading-none">🐻‍⚕️</span>
+                    <span className="text-[10px] font-display italic text-pearl/90">Dr. Oso</span>
+                  </motion.div>
+                  <motion.div
+                    initial={{ opacity: 0, y: 14, rotate: 6 }}
+                    whileInView={{ opacity: 1, y: 0, rotate: 4 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.32, duration: 0.55, ease: "easeOut" }}
+                    className="relative flex-1 h-[88%] rounded-[1.3rem] bg-gradient-to-br from-gold to-crimson flex flex-col justify-between px-3.5 py-3 shadow-[0_16px_34px_-12px_rgba(212,175,110,0.5)]"
+                  >
+                    <span className="text-2xl leading-none">🐰</span>
+                    <span className="text-[10px] font-display italic text-pearl/90">Valentina</span>
+                  </motion.div>
+                </div>
+
+                {/* Mazos del juego — chips, ahora sobre fondo oscuro */}
+                <div className="relative flex items-center gap-1.5 px-5 mb-3 overflow-hidden">
                   {[
-                    { label: "Profundo", active: false },
+                    { label: "Tierno", active: false },
                     { label: "🌶️ Picante", active: true },
                     { label: "Fuera de lo común", active: false },
                   ].map((deck) => (
                     <span
                       key={deck.label}
-                      className={`shrink-0 text-[9px] font-bold uppercase tracking-[0.1em] rounded-full px-3 py-1.5 whitespace-nowrap ${
+                      className={`shrink-0 text-[8.5px] font-bold uppercase tracking-[0.1em] rounded-full px-3 py-1.5 whitespace-nowrap ${
                         deck.active
-                          ? "bg-burgundy text-pearl"
-                          : "bg-burgundy/[0.06] text-burgundy/45"
+                          ? "bg-gradient-to-r from-gold to-crimson text-pearl"
+                          : "bg-pearl/[0.06] text-pearl/40"
                       }`}
                     >
                       {deck.label}
@@ -119,73 +148,44 @@ export default function Ecosystem() {
                   ))}
                 </div>
 
-                {/* Carta de reto — el corazón interactivo, estilo juego de cartas */}
-                <div className="relative px-5 mb-4" style={{ height: "150px" }}>
-                  {/* Cartas apiladas detrás — efecto de mazo */}
-                  <div className="absolute inset-x-7 top-2.5 h-full rounded-[1.4rem] bg-burgundy/[0.07] rotate-[5deg]" />
-                  <div className="absolute inset-x-6 top-1.5 h-full rounded-[1.4rem] bg-burgundy/[0.1] -rotate-[3deg]" />
+                {/* Carta de reto flotante, lanzada por el Dr. Oso */}
+                <div className="relative px-5 mb-4" style={{ height: "118px" }}>
                   <motion.div
-                    initial={{ opacity: 0, y: 14, rotate: -2 }}
-                    whileInView={{ opacity: 1, y: 0, rotate: -1.5 }}
+                    initial={{ opacity: 0, scale: 0.92, rotate: -3 }}
+                    whileInView={{ opacity: 1, scale: 1, rotate: -2 }}
                     viewport={{ once: true }}
-                    transition={{ delay: 0.2, duration: 0.6, ease: "easeOut" }}
-                    className="absolute inset-x-5 top-0 h-full rounded-[1.4rem] bg-gradient-to-br from-crimson to-[#a8284a] px-5 py-4 flex flex-col justify-between shadow-[0_18px_40px_-12px_rgba(214,38,56,0.55)]"
+                    transition={{ delay: 0.45, duration: 0.55, ease: "easeOut" }}
+                    className="absolute inset-x-5 top-0 h-full rounded-[1.4rem] bg-gradient-to-br from-[#a8284a] to-[#5c1530] px-5 py-4 flex flex-col justify-between shadow-[0_18px_40px_-12px_rgba(168,40,74,0.6)] border border-pearl/[0.06]"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-[8px] font-bold uppercase tracking-[0.2em] text-pearl/70">
-                        Reto · Nivel atrevido
+                      <span className="text-[8px] font-bold uppercase tracking-[0.2em] text-pearl/55">
+                        El Dr. Oso receta...
                       </span>
                       <span className="text-base">🌶️</span>
                     </div>
-                    <p className="font-display italic text-[14px] text-pearl leading-snug">
+                    <p className="font-display italic text-[13.5px] text-pearl leading-snug">
                       Susúrrale al oído algo que quieras hacer con ella esta noche.
                     </p>
-                    <span className="text-[8px] font-bold uppercase tracking-[0.18em] text-pearl/55">
+                    <span className="text-[8px] font-bold uppercase tracking-[0.18em] text-pearl/45">
                       Toca para revelar la acción →
                     </span>
                   </motion.div>
                 </div>
 
-                {/* Botones de juego — pasar / aceptar el reto */}
-                <div className="px-5 mb-4 flex items-center gap-2.5">
+                {/* Botón de acción — pill grande, al estilo "GO NOW / START" de la referencia */}
+                <div className="relative px-5 mt-auto mb-6">
                   <motion.div
-                    whileHover={{ scale: 1.04 }}
+                    whileHover={{ scale: 1.03 }}
                     whileTap={{ scale: 0.96 }}
-                    className="flex-1 flex items-center justify-center gap-1.5 rounded-2xl border border-burgundy/15 text-burgundy/55 text-[10px] font-bold uppercase tracking-[0.1em] py-3"
-                  >
-                    ✕ Pasar
-                  </motion.div>
-                  <motion.div
-                    whileHover={{ scale: 1.04 }}
-                    whileTap={{ scale: 0.96 }}
-                    animate={{ boxShadow: ["0 12px 28px -10px rgba(214,38,56,0.4)", "0 12px 28px -6px rgba(214,38,56,0.65)", "0 12px 28px -10px rgba(214,38,56,0.4)"] }}
+                    animate={{ boxShadow: ["0 14px 30px -10px rgba(214,38,56,0.45)", "0 14px 34px -6px rgba(214,38,56,0.7)", "0 14px 30px -10px rgba(214,38,56,0.45)"] }}
                     transition={{ boxShadow: { duration: 2.2, repeat: Infinity } }}
-                    className="flex-[1.4] flex items-center justify-center gap-1.5 rounded-2xl bg-gradient-to-br from-crimson to-burgundy text-pearl text-[10px] font-bold uppercase tracking-[0.1em] py-3"
+                    className="flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-crimson to-[#ff6b81] text-pearl text-[12px] font-black uppercase tracking-[0.16em] py-3.5"
                   >
-                    ✓ Acepto el reto
+                    Empezar reto
                   </motion.div>
-                </div>
-
-                {/* Racha + XP de la partida */}
-                <div className="px-5 mb-4 flex items-center justify-between">
-                  <span className="text-[9px] tracking-[0.2em] uppercase text-burgundy/45 font-bold">
-                    Racha de hoy
-                  </span>
-                  <span className="flex items-center gap-1 text-[11px] text-crimson font-black">
-                    🔥 4 retos · +90 XP
-                  </span>
-                </div>
-
-                {/* Barra de navegación inferior */}
-                <div className="flex items-center justify-around border-t border-burgundy/[0.06] px-4 py-3 mt-auto">
-                  {["🎲", "💬", "🏆", "👤"].map((icon, i) => (
-                    <span
-                      key={icon}
-                      className={`text-[15px] transition-opacity ${i === 0 ? "opacity-100" : "opacity-30"}`}
-                    >
-                      {icon}
-                    </span>
-                  ))}
+                  <p className="text-center text-[8px] text-pearl/30 font-bold uppercase tracking-[0.2em] mt-3">
+                    Racha de hoy · 🔥 4 retos · +90 XP
+                  </p>
                 </div>
               </div>
             </motion.div>
@@ -203,10 +203,10 @@ export default function Ecosystem() {
             <motion.div
               animate={{ y: [0, -10, 0] }}
               transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-              className="absolute bottom-10 -left-6 sm:-left-12 rounded-2xl bg-pearl shadow-[0_24px_60px_-16px_rgba(124,28,56,0.4)] border border-white/60 px-3.5 py-2.5 flex items-center gap-2 z-30"
+              className="absolute top-[66%] left-1 sm:-left-16 rounded-2xl bg-pearl shadow-[0_24px_60px_-16px_rgba(124,28,56,0.4)] border border-white/60 px-3.5 py-2.5 flex items-center gap-2 z-30 max-w-[150px] sm:max-w-[160px]"
             >
               <span className="text-base">🎲</span>
-              <span className="text-[10px] font-bold text-burgundy whitespace-nowrap">Nuevo mazo desbloqueado: "Fuera de lo común"</span>
+              <span className="text-[10px] font-bold text-burgundy leading-snug">Nuevo mazo desbloqueado: "Fuera de lo común"</span>
             </motion.div>
           </div>
         </Reveal>
