@@ -4,7 +4,14 @@ export default function Footer() {
       <div className="max-w-6xl mx-auto">
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           <div className="lg:col-span-2">
-            <p className="font-display text-2xl mb-4">Qué <span className="text-gold">❀</span> Detalle</p>
+            <p className="font-display text-2xl mb-4 flex items-center gap-2">
+              <img
+                src="/brand/logo.png"
+                alt="Qué Detalle"
+                className="h-7 w-7 object-contain invert"
+              />
+              Qué Detalle
+            </p>
             <p className="text-sm text-pearl/60 leading-relaxed max-w-sm">
               Anchetas, flores y regalos de alto valor — más una app que
               ayuda a las parejas a comunicarse mejor y a convertir lo

@@ -25,16 +25,15 @@ export default function NavBar() {
           : "bg-pearl/35 backdrop-blur-xl border-b border-white/20"
       }`}
     >
-      <a href="/" className="font-display text-2xl tracking-wide flex items-center gap-1.5">
-        <span>Qué</span>
-        <motion.span
-          className="text-gold"
-          animate={{ rotate: [0, -8, 8, 0] }}
+      <a href="/" className="font-display text-2xl tracking-wide flex items-center gap-2">
+        <motion.img
+          src="/brand/logo.png"
+          alt="Qué Detalle"
+          className="h-8 w-8 sm:h-9 sm:w-9 object-contain"
+          animate={{ rotate: [0, -6, 6, 0] }}
           transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-        >
-          ❀
-        </motion.span>
-        <span>Detalle</span>
+        />
+        <span>Qué Detalle</span>
       </a>
       <nav className="hidden md:flex items-center gap-9 text-[13px] font-medium tracking-wide">
         <a href="#ecosistema" className="hover:text-crimson transition-colors">La app</a>
