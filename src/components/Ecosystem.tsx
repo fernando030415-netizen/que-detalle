@@ -29,41 +29,19 @@ export default function Ecosystem() {
         {/* Columna de texto — mínima, directa */}
         <Reveal>
           <div className="max-w-md">
-            <p
-              className="text-[12px] tracking-[0.35em] uppercase text-crimson font-bold mb-6"
-              style={{ fontFamily: "var(--font-poster), 'Anton', sans-serif" }}
-            >
+            <p className="text-[12px] tracking-[0.4em] uppercase text-crimson font-bold mb-7">
               La app
             </p>
-            <h2 className="leading-[0.92] mb-7">
-              <span
-                className="block text-burgundy font-black uppercase"
-                style={{
-                  fontFamily: "var(--font-poster), 'Anton', sans-serif",
-                  fontSize: "clamp(46px, 7vw, 84px)",
-                  letterSpacing: "-0.01em",
-                }}
-              >
-                Quererse
-              </span>
-              <span
-                className="block font-display italic text-crimson"
-                style={{ fontSize: "clamp(30px, 4.4vw, 52px)" }}
-              >
-                un poco mejor
-              </span>
-              <span
-                className="block text-burgundy font-black uppercase"
-                style={{
-                  fontFamily: "var(--font-poster), 'Anton', sans-serif",
-                  fontSize: "clamp(46px, 7vw, 84px)",
-                  letterSpacing: "-0.01em",
-                }}
-              >
-                cada día.
-              </span>
+            <h2
+              className="font-display leading-[1.05] mb-8 text-burgundy"
+              style={{ fontSize: "clamp(38px, 5.4vw, 60px)" }}
+            >
+              Quererse bien
+              <br />
+              también{" "}
+              <span className="italic font-black text-crimson">se aprende</span>.
             </h2>
-            <p className="text-[16px] sm:text-[17px] font-semibold text-burgundy/85 leading-relaxed mb-9 max-w-sm">
+            <p className="text-[16px] sm:text-[17px] font-medium text-burgundy/80 leading-relaxed mb-9 max-w-sm">
               Retos, conversaciones y recompensas reales que convierten los
               días comunes en pequeños momentos para recordar — todo desde
               el teléfono, juntos.
@@ -73,7 +51,7 @@ export default function Ecosystem() {
               whileHover={{ scale: 1.03, y: -1 }}
               whileTap={{ scale: 0.97 }}
               transition={{ type: "spring", stiffness: 400, damping: 22 }}
-              className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wide bg-burgundy text-pearl rounded-full px-8 py-4 shadow-floating hover:bg-crimson transition-colors transition-elevate"
+              className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.15em] bg-burgundy text-pearl rounded-full px-8 py-4 shadow-floating hover:bg-crimson transition-colors transition-elevate"
             >
               Descubre la app
             </motion.a>
