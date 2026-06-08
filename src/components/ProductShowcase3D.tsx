@@ -184,7 +184,7 @@ export default function ProductShowcase3D() {
               whiteSpace: "nowrap",
             }}
           >
-            EN 3D
+            PÍDELO YA
           </span>
         </div>
 
