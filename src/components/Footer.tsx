@@ -22,7 +22,7 @@ export default function Footer() {
           <div>
             <p className="text-[11px] tracking-luxe uppercase text-gold mb-4">Explora</p>
             <ul className="space-y-3 text-sm text-pearl/70">
-              <li><a href="#ocasiones" className="hover:text-pearl">Ocasiones</a></li>
+              <li><a href="#caja-de-herramientas" className="hover:text-pearl">Crecer juntos</a></li>
               <li><a href="#colecciones" className="hover:text-pearl">Colecciones</a></li>
               <li><a href="#parejas" className="hover:text-pearl">Parejas reales</a></li>
               <li><a href="#ecosistema" className="hover:text-pearl">La app</a></li>

@@ -50,7 +50,7 @@ export default function NavBar() {
       </a>
       <nav className="hidden md:flex items-center gap-9 text-[13px] font-medium tracking-wide">
         <a href="#ecosistema" className="hover:text-crimson transition-colors">La app</a>
-        <a href="#ocasiones" className="hover:text-crimson transition-colors">Crecer juntos</a>
+        <a href="#caja-de-herramientas" className="hover:text-crimson transition-colors">Crecer juntos</a>
         <a href="#colecciones" className="hover:text-crimson transition-colors">Detalles</a>
         <a href="#parejas" className="hover:text-crimson transition-colors">Parejas reales</a>
       </nav>

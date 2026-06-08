@@ -1,7 +1,6 @@
 import NavBar from "@/components/NavBar";
 import JourneyThread from "@/components/JourneyThread";
 import Marquee from "@/components/Marquee";
-import Occasions from "@/components/Occasions";
 import FeaturedKit from "@/components/FeaturedKit";
 import ProductShowcase3D from "@/components/ProductShowcase3D";
 import Ecosystem from "@/components/Ecosystem";
@@ -19,7 +18,6 @@ export default function Home() {
       <Marquee />
       <Ecosystem />
       <CoupleToolkit />
-      <Occasions />
       <FeaturedKit />
       <RaffleBanner />
       <RealCouples />
