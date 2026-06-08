@@ -99,73 +99,86 @@ export default function Ecosystem() {
                   />
                 </div>
 
-                {/* "Pantalla" de chat — el corazón interactivo */}
-                <div className="px-4 space-y-2 mb-3">
-                  <motion.div
-                    initial={{ opacity: 0, x: -8 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.2, duration: 0.5 }}
-                    className="max-w-[78%] rounded-2xl rounded-bl-md bg-burgundy/[0.05] px-3.5 py-2.5"
-                  >
-                    <p className="text-[11px] text-burgundy/75 leading-snug">
-                      Reto de hoy: cuéntale a tu pareja algo que admiras de ella 💛
-                    </p>
-                  </motion.div>
-                  <motion.div
-                    initial={{ opacity: 0, x: 8 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.55, duration: 0.5 }}
-                    className="max-w-[72%] ml-auto rounded-2xl rounded-br-md bg-gradient-to-br from-gold to-crimson px-3.5 py-2.5"
-                  >
-                    <p className="text-[11px] text-pearl leading-snug font-medium">
-                      Hecho ✓ ganamos +30 XP juntos
-                    </p>
-                  </motion.div>
-                  <motion.div
-                    animate={{ opacity: [0.3, 1, 0.3] }}
-                    transition={{ duration: 1.6, repeat: Infinity }}
-                    className="flex items-center gap-1 pl-1"
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full bg-burgundy/30" />
-                    <span className="w-1.5 h-1.5 rounded-full bg-burgundy/30" />
-                    <span className="w-1.5 h-1.5 rounded-full bg-burgundy/30" />
-                  </motion.div>
-                </div>
-
-                {/* Barra de progreso de nivel */}
-                <div className="px-5 mb-4">
-                  <div className="flex items-center justify-between mb-1.5">
-                    <span className="text-[9px] tracking-[0.2em] uppercase text-burgundy/45 font-bold">
-                      Progreso del nivel
+                {/* Selector de mazos — el juego tiene "modos" según lo que busca la pareja */}
+                <div className="flex items-center gap-1.5 px-4 mb-3 overflow-hidden">
+                  {[
+                    { label: "Profundo", active: false },
+                    { label: "🌶️ Picante", active: true },
+                    { label: "Fuera de lo común", active: false },
+                  ].map((deck) => (
+                    <span
+                      key={deck.label}
+                      className={`shrink-0 text-[9px] font-bold uppercase tracking-[0.1em] rounded-full px-3 py-1.5 whitespace-nowrap ${
+                        deck.active
+                          ? "bg-burgundy text-pearl"
+                          : "bg-burgundy/[0.06] text-burgundy/45"
+                      }`}
+                    >
+                      {deck.label}
                     </span>
-                    <span className="text-[11px] text-crimson font-black">62%</span>
-                  </div>
-                  <div className="h-1.5 w-full bg-burgundy/8 rounded-full overflow-hidden">
-                    <motion.div
-                      className="h-full bg-gradient-to-r from-gold to-crimson rounded-full"
-                      initial={{ width: "0%" }}
-                      whileInView={{ width: "62%" }}
-                      viewport={{ once: true }}
-                      transition={{ delay: 0.3, duration: 1.2, ease: "easeOut" }}
-                    />
-                  </div>
+                  ))}
                 </div>
 
-                {/* Botón de acción flotante dentro de la app */}
-                <div className="px-5 pb-5">
+                {/* Carta de reto — el corazón interactivo, estilo juego de cartas */}
+                <div className="relative px-5 mb-4" style={{ height: "150px" }}>
+                  {/* Cartas apiladas detrás — efecto de mazo */}
+                  <div className="absolute inset-x-7 top-2.5 h-full rounded-[1.4rem] bg-burgundy/[0.07] rotate-[5deg]" />
+                  <div className="absolute inset-x-6 top-1.5 h-full rounded-[1.4rem] bg-burgundy/[0.1] -rotate-[3deg]" />
                   <motion.div
-                    whileHover={{ scale: 1.02 }}
-                    className="flex items-center justify-center gap-2 rounded-2xl bg-burgundy text-pearl text-[11px] font-bold uppercase tracking-[0.12em] py-3 shadow-[0_12px_28px_-8px_rgba(139,30,63,0.5)]"
+                    initial={{ opacity: 0, y: 14, rotate: -2 }}
+                    whileInView={{ opacity: 1, y: 0, rotate: -1.5 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.2, duration: 0.6, ease: "easeOut" }}
+                    className="absolute inset-x-5 top-0 h-full rounded-[1.4rem] bg-gradient-to-br from-crimson to-[#a8284a] px-5 py-4 flex flex-col justify-between shadow-[0_18px_40px_-12px_rgba(214,38,56,0.55)]"
                   >
-                    🎁 Reclamar recompensa
+                    <div className="flex items-center justify-between">
+                      <span className="text-[8px] font-bold uppercase tracking-[0.2em] text-pearl/70">
+                        Reto · Nivel atrevido
+                      </span>
+                      <span className="text-base">🌶️</span>
+                    </div>
+                    <p className="font-display italic text-[14px] text-pearl leading-snug">
+                      Susúrrale al oído algo que quieras hacer con ella esta noche.
+                    </p>
+                    <span className="text-[8px] font-bold uppercase tracking-[0.18em] text-pearl/55">
+                      Toca para revelar la acción →
+                    </span>
                   </motion.div>
+                </div>
+
+                {/* Botones de juego — pasar / aceptar el reto */}
+                <div className="px-5 mb-4 flex items-center gap-2.5">
+                  <motion.div
+                    whileHover={{ scale: 1.04 }}
+                    whileTap={{ scale: 0.96 }}
+                    className="flex-1 flex items-center justify-center gap-1.5 rounded-2xl border border-burgundy/15 text-burgundy/55 text-[10px] font-bold uppercase tracking-[0.1em] py-3"
+                  >
+                    ✕ Pasar
+                  </motion.div>
+                  <motion.div
+                    whileHover={{ scale: 1.04 }}
+                    whileTap={{ scale: 0.96 }}
+                    animate={{ boxShadow: ["0 12px 28px -10px rgba(214,38,56,0.4)", "0 12px 28px -6px rgba(214,38,56,0.65)", "0 12px 28px -10px rgba(214,38,56,0.4)"] }}
+                    transition={{ boxShadow: { duration: 2.2, repeat: Infinity } }}
+                    className="flex-[1.4] flex items-center justify-center gap-1.5 rounded-2xl bg-gradient-to-br from-crimson to-burgundy text-pearl text-[10px] font-bold uppercase tracking-[0.1em] py-3"
+                  >
+                    ✓ Acepto el reto
+                  </motion.div>
+                </div>
+
+                {/* Racha + XP de la partida */}
+                <div className="px-5 mb-4 flex items-center justify-between">
+                  <span className="text-[9px] tracking-[0.2em] uppercase text-burgundy/45 font-bold">
+                    Racha de hoy
+                  </span>
+                  <span className="flex items-center gap-1 text-[11px] text-crimson font-black">
+                    🔥 4 retos · +90 XP
+                  </span>
                 </div>
 
                 {/* Barra de navegación inferior */}
                 <div className="flex items-center justify-around border-t border-burgundy/[0.06] px-4 py-3 mt-auto">
-                  {["💬", "🎯", "🏆", "👤"].map((icon, i) => (
+                  {["🎲", "💬", "🏆", "👤"].map((icon, i) => (
                     <span
                       key={icon}
                       className={`text-[15px] transition-opacity ${i === 0 ? "opacity-100" : "opacity-30"}`}
@@ -192,8 +205,8 @@ export default function Ecosystem() {
               transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
               className="absolute bottom-10 -left-6 sm:-left-12 rounded-2xl bg-pearl shadow-[0_24px_60px_-16px_rgba(124,28,56,0.4)] border border-white/60 px-3.5 py-2.5 flex items-center gap-2 z-30"
             >
-              <span className="text-base">✨</span>
-              <span className="text-[10px] font-bold text-burgundy whitespace-nowrap">Nuevo reto desbloqueado</span>
+              <span className="text-base">🎲</span>
+              <span className="text-[10px] font-bold text-burgundy whitespace-nowrap">Nuevo mazo desbloqueado: "Fuera de lo común"</span>
             </motion.div>
           </div>
         </Reveal>
