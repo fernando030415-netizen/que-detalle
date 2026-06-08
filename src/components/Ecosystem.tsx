@@ -4,203 +4,269 @@ import { motion } from "framer-motion";
 import Reveal from "./Reveal";
 
 /**
- * "La app" — ahora con cara de juego: un mapa de niveles tipo Duolingo/
- * Candy Crush, con un sendero serpenteante que conecta cada pilar como
- * una "etapa" que se desbloquea, una tarjeta de progreso de la pareja
- * (nivel, racha, puntos de conexión) y una recompensa final como trofeo.
- * La idea: que avanzar en la relación se sienta tan satisfactorio como
- * subir de nivel.
+ * "La app" — el mapa de niveles, ahora con piel tecnológica: panel oscuro
+ * tipo HUD, grilla de circuitos, líneas de escaneo, tipografía monoespaciada
+ * para las lecturas de datos y bordes que brillan en dorado/crimson como
+ * neón. La mecánica de juego se mantiene (niveles, XP, estados, trofeo)
+ * pero ahora se siente como la interfaz de la app misma — un vistazo a la
+ * "consola" donde la pareja sube de nivel.
  */
 
 const levels = [
   {
-    n: 1,
+    n: "01",
     emoji: "💬",
     title: "Comunicación guiada",
     desc: "Ejercicios y conversaciones tipo terapia de pareja, pensados por expertos.",
     status: "done" as const,
     reward: "+80 XP",
-    side: "left" as const,
   },
   {
-    n: 2,
+    n: "02",
     emoji: "🎯",
     title: "Retos de conexión",
     desc: "Actividades semanales que fortalecen la relación — no solo la entretienen.",
     status: "current" as const,
     reward: "+120 XP",
-    side: "right" as const,
   },
   {
-    n: 3,
+    n: "03",
     emoji: "🎁",
     title: "Recompensas reales",
     desc: "Cumplan retos juntos y desbloqueen cenas y experiencias gratis.",
     status: "locked" as const,
     reward: "+150 XP",
-    side: "left" as const,
   },
   {
-    n: 4,
+    n: "04",
     emoji: "🎬",
     title: "Canje colaborativo",
     desc: "Reclamen el premio creando un video junto al negocio aliado.",
     status: "locked" as const,
     reward: "+200 XP",
-    side: "right" as const,
   },
 ];
 
 const statusStyle = {
-  done: { ring: "ring-4 ring-gold/50", badge: "bg-burgundy text-pearl", label: "✓ Completado", labelClass: "text-burgundy" },
-  current: { ring: "ring-4 ring-crimson/40", badge: "bg-crimson text-pearl", label: "▶ En curso", labelClass: "text-crimson" },
-  locked: { ring: "ring-2 ring-burgundy/10", badge: "bg-burgundy/10 text-burgundy/40", label: "🔒 Por desbloquear", labelClass: "text-burgundy/35" },
+  done: {
+    dot: "bg-gold shadow-[0_0_12px_2px_rgba(212,175,110,0.7)]",
+    text: "text-gold",
+    label: "COMPLETADO",
+    border: "border-gold/40",
+    glow: "shadow-[0_0_0_1px_rgba(212,175,110,0.25),0_0_30px_-8px_rgba(212,175,110,0.5)]",
+  },
+  current: {
+    dot: "bg-crimson shadow-[0_0_14px_3px_rgba(214,77,92,0.8)]",
+    text: "text-crimson",
+    label: "EN CURSO",
+    border: "border-crimson/50",
+    glow: "shadow-[0_0_0_1px_rgba(214,77,92,0.35),0_0_40px_-6px_rgba(214,77,92,0.65)]",
+  },
+  locked: {
+    dot: "bg-pearl/20",
+    text: "text-pearl/35",
+    label: "BLOQUEADO",
+    border: "border-pearl/10",
+    glow: "",
+  },
 };
 
 export default function Ecosystem() {
   return (
-    <section id="ecosistema" className="relative bg-pearl py-28 px-6 sm:px-10 overflow-hidden">
-      {/* Confeti decorativo de fondo */}
-      <div aria-hidden className="pointer-events-none absolute inset-0">
-        {["✦", "♥", "✺", "✦", "♥", "✺"].map((s, i) => (
-          <motion.span
-            key={i}
-            className="absolute text-gold/20 text-2xl"
-            style={{ left: `${10 + i * 16}%`, top: `${[8, 70, 30, 85, 15, 55][i]}%` }}
-            animate={{ y: [0, -16, 0], rotate: [0, 12, 0], opacity: [0.5, 1, 0.5] }}
-            transition={{ duration: 5 + i, repeat: Infinity, ease: "easeInOut", delay: i * 0.4 }}
-          >
-            {s}
-          </motion.span>
-        ))}
-      </div>
+    <section
+      id="ecosistema"
+      className="relative bg-[#2a0a18] py-28 px-6 sm:px-10 overflow-hidden text-pearl"
+      style={{ fontFamily: "var(--font-body), 'Inter', sans-serif" }}
+    >
+      {/* Grilla de circuitos — textura técnica de fondo */}
+      <div
+        aria-hidden
+        className="absolute inset-0 opacity-[0.07] pointer-events-none"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(245,231,206,0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(245,231,206,0.6) 1px, transparent 1px)",
+          backgroundSize: "44px 44px",
+        }}
+      />
+      {/* Resplandores ambientales */}
+      <motion.div
+        className="absolute -top-32 -left-20 w-[28rem] h-[28rem] rounded-full bg-crimson/20 blur-[120px] pointer-events-none"
+        animate={{ opacity: [0.4, 0.7, 0.4] }}
+        transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <motion.div
+        className="absolute -bottom-24 -right-16 w-[24rem] h-[24rem] rounded-full bg-gold/15 blur-[120px] pointer-events-none"
+        animate={{ opacity: [0.3, 0.6, 0.3] }}
+        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+      />
+      {/* Línea de escaneo */}
+      <motion.div
+        aria-hidden
+        className="absolute inset-x-0 h-32 pointer-events-none"
+        style={{ background: "linear-gradient(to bottom, transparent, rgba(212,175,110,0.06), transparent)" }}
+        animate={{ y: ["-10%", "110%"] }}
+        transition={{ duration: 9, repeat: Infinity, ease: "linear" }}
+      />
 
       <div className="relative max-w-3xl mx-auto">
         <Reveal>
-          <p className="text-[12px] tracking-luxe uppercase text-crimson font-medium mb-3 text-center">
-            ✦ La app — el juego de crecer juntos
-          </p>
-          <h2 className="font-display text-4xl sm:text-5xl leading-tight mb-10 text-burgundy text-center">
+          <div className="flex items-center justify-center gap-2 mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-crimson shadow-[0_0_8px_2px_rgba(214,77,92,0.8)] animate-pulse" />
+            <p
+              className="text-[11px] tracking-[0.3em] uppercase text-pearl/50 font-medium"
+              style={{ fontFamily: "var(--font-poster), monospace" }}
+            >
+              SISTEMA · LA APP // EN LÍNEA
+            </p>
+          </div>
+          <h2 className="font-display text-4xl sm:text-5xl leading-tight mb-10 text-pearl text-center">
             Cada conversación suma puntos.{" "}
-            <span className="italic text-crimson">Cada reto, un nivel más.</span>
+            <span className="italic text-blush">Cada reto, un nivel más.</span>
           </h2>
         </Reveal>
 
-        {/* Tarjeta de progreso de la pareja — como un perfil de jugador */}
+        {/* Panel de estado del jugador — HUD */}
         <Reveal delay={0.1}>
-          <div className="flex items-center gap-4 sm:gap-6 bg-burgundy text-pearl rounded-3xl px-6 sm:px-8 py-5 shadow-floating mb-16">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-gold to-blush flex items-center justify-center text-burgundy font-display text-xl shrink-0">
-              VM
-            </div>
-            <div className="flex-1 min-w-0">
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2 mb-1.5">
-                <p className="font-display italic text-lg truncate">Valentina &amp; Mateo</p>
-                <span className="text-[10px] sm:text-[11px] tracking-luxe uppercase text-gold font-medium shrink-0">
-                  Nivel 2 · Equipo conectado
-                </span>
+          <div className="relative rounded-2xl border border-pearl/15 bg-pearl/[0.04] backdrop-blur-sm px-6 sm:px-8 py-6 mb-16 overflow-hidden">
+            {/* Esquinas tipo HUD */}
+            {["top-2 left-2 border-t border-l", "top-2 right-2 border-t border-r", "bottom-2 left-2 border-b border-l", "bottom-2 right-2 border-b border-r"].map((pos) => (
+              <span key={pos} className={`absolute ${pos} w-3 h-3 border-gold/50`} />
+            ))}
+
+            <div className="flex items-center gap-4 sm:gap-6">
+              <div className="relative w-14 h-14 rounded-xl bg-gradient-to-br from-gold to-crimson flex items-center justify-center text-[#2a0a18] font-display font-bold text-lg shrink-0 shadow-[0_0_24px_-4px_rgba(212,175,110,0.7)]">
+                VM
               </div>
-              <div className="h-2 w-full bg-pearl/15 rounded-full overflow-hidden">
-                <motion.div
-                  className="h-full bg-gradient-to-r from-gold to-crimson rounded-full"
-                  initial={{ width: "0%" }}
-                  whileInView={{ width: "62%" }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.3, duration: 1.2, ease: "easeOut" }}
-                />
+              <div className="flex-1 min-w-0">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-2 mb-2">
+                  <p className="font-display italic text-lg text-pearl truncate">Valentina &amp; Mateo</p>
+                  <span
+                    className="text-[10px] tracking-[0.2em] uppercase text-gold shrink-0"
+                    style={{ fontFamily: "var(--font-poster), monospace" }}
+                  >
+                    NIVEL_02 · EQUIPO CONECTADO
+                  </span>
+                </div>
+                <div className="h-1.5 w-full bg-pearl/10 rounded-full overflow-hidden">
+                  <motion.div
+                    className="h-full bg-gradient-to-r from-gold via-crimson to-gold rounded-full"
+                    style={{ backgroundSize: "200% 100%" }}
+                    initial={{ width: "0%" }}
+                    whileInView={{ width: "62%" }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.3, duration: 1.2, ease: "easeOut" }}
+                  />
+                </div>
+                <p
+                  className="text-[11px] text-pearl/45 mt-2 tracking-wide"
+                  style={{ fontFamily: "var(--font-poster), monospace" }}
+                >
+                  XP 620 / 1000 · RACHA 8 SEM · SYNC ✓
+                </p>
               </div>
-              <p className="text-[11px] text-pearl/60 mt-1.5">620 / 1000 puntos de conexión · 🔥 racha de 8 semanas</p>
             </div>
           </div>
         </Reveal>
 
-        {/* Mapa de niveles — sendero serpenteante */}
+        {/* Mapa de niveles — lista de "procesos" estilo consola */}
         <div className="relative">
-          {/* Línea del sendero (decorativa, discontinua) */}
+          {/* Línea vertical conductora, como un bus de datos */}
           <div
             aria-hidden
-            className="absolute left-1/2 top-6 bottom-24 w-0.5 -translate-x-1/2 hidden sm:block"
-            style={{
-              backgroundImage: "repeating-linear-gradient(to bottom, rgba(139,30,63,0.18) 0 10px, transparent 10px 22px)",
-            }}
+            className="absolute left-7 sm:left-9 top-2 bottom-28 w-px bg-gradient-to-b from-gold/40 via-pearl/10 to-transparent hidden sm:block"
           />
 
-          <div className="space-y-8 sm:space-y-12">
+          <div className="space-y-5">
             {levels.map((lvl, i) => {
               const st = statusStyle[lvl.status];
-              const alignRight = lvl.side === "right";
               return (
                 <Reveal key={lvl.n} delay={i * 0.1}>
-                  <div
-                    className={`flex items-center gap-5 sm:gap-8 ${
-                      alignRight ? "sm:flex-row-reverse" : ""
-                    }`}
+                  <motion.div
+                    whileHover={lvl.status !== "locked" ? { x: 6 } : {}}
+                    transition={{ type: "spring", stiffness: 320, damping: 24 }}
+                    className={`relative flex items-start gap-4 sm:gap-6 rounded-2xl border ${st.border} ${
+                      lvl.status === "locked" ? "bg-pearl/[0.02]" : "bg-pearl/[0.05]"
+                    } ${st.glow} backdrop-blur-sm px-5 sm:px-7 py-5 transition-elevate`}
                   >
-                    {/* Nodo del nivel — insignia circular */}
-                    <motion.div
-                      whileHover={lvl.status !== "locked" ? { scale: 1.08, rotate: -4 } : {}}
-                      className={`relative shrink-0 w-20 h-20 sm:w-24 sm:h-24 rounded-full flex items-center justify-center text-3xl sm:text-4xl ${st.badge} ${st.ring} shadow-floating z-10`}
-                    >
-                      {lvl.status === "locked" ? "🔒" : lvl.emoji}
-                      <span className="absolute -bottom-2 -right-1 text-[10px] font-display italic bg-gold text-burgundy rounded-full w-7 h-7 flex items-center justify-center shadow-sm">
-                        {lvl.n}
+                    {/* Indicador de estado + número de nivel */}
+                    <div className="relative shrink-0 flex flex-col items-center gap-2 pt-1">
+                      <span className={`w-2.5 h-2.5 rounded-full ${st.dot} ${lvl.status === "current" ? "" : ""}`} />
+                      <span
+                        className="text-2xl sm:text-3xl leading-none"
+                        style={{ filter: lvl.status === "locked" ? "grayscale(1) opacity(0.35)" : "none" }}
+                      >
+                        {lvl.status === "locked" ? "🔒" : lvl.emoji}
                       </span>
-                      {lvl.status === "current" && (
-                        <motion.span
-                          className="absolute inset-0 rounded-full ring-4 ring-crimson/40"
-                          animate={{ scale: [1, 1.25, 1], opacity: [0.6, 0, 0.6] }}
-                          transition={{ duration: 2.2, repeat: Infinity, ease: "easeOut" }}
-                        />
-                      )}
-                    </motion.div>
+                      <span
+                        className="text-[10px] text-pearl/30 tracking-widest"
+                        style={{ fontFamily: "var(--font-poster), monospace" }}
+                      >
+                        LV.{lvl.n}
+                      </span>
+                    </div>
 
-                    {/* Tarjeta del nivel */}
-                    <motion.div
-                      whileHover={lvl.status !== "locked" ? { y: -4 } : {}}
-                      transition={{ type: "spring", stiffness: 300, damping: 22 }}
-                      className={`flex-1 rounded-2xl border border-white/50 p-5 sm:p-6 shadow-soft transition-elevate ${
-                        lvl.status === "locked" ? "bg-burgundy/[0.03] opacity-70" : "bg-champagne/40 hover:shadow-floating"
-                      } ${alignRight ? "sm:text-right" : ""}`}
-                    >
-                      <div className={`flex items-center gap-2 mb-1.5 ${alignRight ? "sm:justify-end" : ""}`}>
-                        <span className={`text-[11px] font-medium uppercase tracking-luxe ${st.labelClass}`}>
-                          {st.label}
+                    <div className="flex-1 min-w-0">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-1.5">
+                        <span
+                          className={`text-[10px] tracking-[0.2em] uppercase font-medium ${st.text}`}
+                          style={{ fontFamily: "var(--font-poster), monospace" }}
+                        >
+                          [ {st.label} ]
                         </span>
-                        <span className="text-[11px] text-burgundy/40">·</span>
-                        <span className="text-[11px] font-medium text-gold">{lvl.reward}</span>
+                        <span
+                          className="text-[10px] tracking-[0.2em] uppercase text-gold/70"
+                          style={{ fontFamily: "var(--font-poster), monospace" }}
+                        >
+                          REC: {lvl.reward}
+                        </span>
                       </div>
-                      <p className="font-display text-xl text-burgundy mb-1.5">{lvl.title}</p>
-                      <p className="text-[13px] text-burgundy/60 leading-relaxed">{lvl.desc}</p>
-                    </motion.div>
-                  </div>
+                      <p className="font-display text-xl text-pearl mb-1.5">{lvl.title}</p>
+                      <p className="text-[13px] text-pearl/50 leading-relaxed max-w-md">{lvl.desc}</p>
+                    </div>
+
+                    {lvl.status === "current" && (
+                      <motion.span
+                        className="absolute inset-0 rounded-2xl ring-1 ring-crimson/50 pointer-events-none"
+                        animate={{ opacity: [0.3, 0.9, 0.3] }}
+                        transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                      />
+                    )}
+                  </motion.div>
                 </Reveal>
               );
             })}
           </div>
 
-          {/* Trofeo final */}
+          {/* Recompensa final — "boss reward" */}
           <Reveal delay={levels.length * 0.1 + 0.1}>
-            <div className="relative mt-12 flex flex-col items-center text-center z-10">
+            <div className="relative mt-12 rounded-2xl border border-gold/30 bg-gradient-to-b from-gold/10 to-transparent backdrop-blur-sm px-6 sm:px-10 py-10 flex flex-col items-center text-center overflow-hidden">
+              <span
+                className="text-[10px] tracking-[0.3em] uppercase text-gold/70 mb-4"
+                style={{ fontFamily: "var(--font-poster), monospace" }}
+              >
+                RECOMPENSA_FINAL · DESBLOQUEO AL 100%
+              </span>
               <motion.div
-                animate={{ y: [0, -10, 0], rotate: [0, -4, 4, 0] }}
-                transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
-                className="w-20 h-20 rounded-full bg-gradient-to-br from-gold to-crimson flex items-center justify-center text-4xl shadow-glow-gold mb-4"
+                animate={{ y: [0, -10, 0], filter: ["brightness(1)", "brightness(1.3)", "brightness(1)"] }}
+                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                className="w-20 h-20 rounded-2xl bg-gradient-to-br from-gold to-crimson flex items-center justify-center text-4xl mb-5 shadow-[0_0_50px_-6px_rgba(212,175,110,0.8)]"
               >
                 🏆
               </motion.div>
-              <p className="font-display text-2xl italic text-burgundy mb-2">
-                Recompensa final: una cita real, pagada por nosotros
+              <p className="font-display text-2xl italic text-pearl mb-2 max-w-sm">
+                Una cita real, pagada por nosotros
               </p>
-              <p className="text-[13px] text-burgundy/60 max-w-sm mb-7">
+              <p className="text-[13px] text-pearl/50 max-w-sm mb-7 leading-relaxed">
                 Al completar los 4 niveles, desbloquean una experiencia premium
-                con uno de nuestros negocios aliados — el juego se vive, no solo
-                se juega.
+                con uno de nuestros negocios aliados — el sistema lo confirma,
+                ustedes lo viven.
               </p>
               <motion.a
                 href="#"
                 whileHover={{ scale: 1.04, y: -2 }}
                 whileTap={{ scale: 0.97 }}
                 transition={{ type: "spring", stiffness: 400, damping: 22 }}
-                className="inline-flex items-center gap-2 text-sm font-medium bg-burgundy text-pearl rounded-full px-8 py-4 shadow-floating hover:bg-crimson transition-colors transition-elevate"
+                className="inline-flex items-center gap-2 text-sm font-medium bg-pearl text-[#2a0a18] rounded-full px-8 py-4 shadow-[0_0_30px_-6px_rgba(245,231,206,0.5)] hover:bg-blush transition-colors transition-elevate"
               >
                 📲 Empieza a jugar — mira la app en acción
               </motion.a>
